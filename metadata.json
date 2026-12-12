@@ -1,0 +1,6 @@
+{
+  "name": "MarketMind AI",
+  "description": "Evidence Intelligence, Campaign Governance & Marketing Decision Platform. Don't Just Optimize Campaigns. Prove Every Decision.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

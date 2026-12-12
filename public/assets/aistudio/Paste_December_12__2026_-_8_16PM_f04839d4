@@ -1,0 +1,1249 @@
+# PROJECT: MARKETMIND AI
+
+## Evidence Intelligence, Campaign Governance and Autonomous Marketing Decision Platform
+
+Build a complete, production-oriented, full-stack web application called **MarketMind AI**.
+
+Tagline: "Don't Just Optimize Campaigns. Prove Every Decision."
+
+This is an advanced marketing intelligence platform for marketing agencies, businesses, marketing managers, analysts and clients.
+
+The platform must help organizations understand campaign performance, verify supporting evidence, identify missing information, allocate advertising budgets responsibly, investigate creative performance, manage experiments and maintain a complete history of marketing decisions.
+
+This must be a real working application, not a static prototype.
+
+Do not generate a generic marketing dashboard.
+
+Do not simply display charts, cards and dummy campaign statistics.
+
+Every major feature must have working interactions, appropriate data models, frontend states, backend service interfaces, validations and meaningful user feedback.
+
+---
+
+# PART 1: CORE PRODUCT IDENTITY
+
+MarketMind AI is an independent campaign decision-governance platform.
+
+It is NOT:
+- Another social media scheduler.
+- Another advertising network.
+- Another generic AI chatbot.
+- Another basic analytics dashboard.
+- Another campaign reporting application.
+
+Its primary purpose is to evaluate whether marketing investments are supported by reliable evidence.
+
+The system must answer:
+
+1. Why should this campaign receive additional investment?
+2. What evidence supports the recommendation?
+3. What is the risk of acting on incomplete information?
+4. What happens if a campaign assumption changes?
+5. Which campaigns are competing for the same budget?
+6. Which missing evidence should be resolved first?
+7. Which creative element should be investigated or tested?
+8. Why was a previous investment approved or rejected?
+9. What experiment should be performed next?
+10. What information would cause the recommendation to change?
+
+The entire product must revolve around these questions.
+
+---
+
+# PART 2: DESIGN AND UI/UX
+
+Create a premium, modern, enterprise-grade SaaS interface.
+
+The design must look like a sophisticated financial intelligence and marketing analytics platform.
+
+Avoid generic templates.
+
+## Visual direction
+
+Use:
+- Deep navy backgrounds.
+- Off-white content surfaces.
+- Electric violet accents.
+- Teal for verified evidence.
+- Amber for uncertainty.
+- Red for failed constraints and critical alerts.
+- Carefully controlled gradients.
+- Modern typography.
+- Professional data visualizations.
+- Clean card layouts.
+- Subtle transitions.
+- Consistent spacing.
+- Clear information hierarchy.
+
+Suggested palette:
+
+Primary navy: #10172A
+Secondary navy: #17213B
+Accent violet: #7856FF
+Accent teal: #16B8A6
+Success green: #16A36A
+Warning amber: #E9A23B
+Critical red: #DC4C55
+Background: #F5F6FA
+Surface: #FFFFFF
+Text: #1D2638
+
+Use Inter or a comparable modern font.
+
+The application must have:
+- Light mode.
+- Dark mode.
+- Responsive desktop layout.
+- Tablet layout.
+- Mobile layout.
+- Accessible color contrast.
+- Keyboard navigation.
+- Clear loading states.
+- Empty states.
+- Error states.
+- Confirmation dialogs.
+
+Do not overcrowd the interface.
+
+The interface should feel premium and professionally designed.
+
+---
+
+# PART 3: AUTHENTICATION AND LOGIN SYSTEM
+
+Implement a complete authentication system.
+
+Do not create fake login buttons.
+
+Do not include hardcoded demo credentials.
+
+Do not allow users to access protected dashboards without authentication.
+
+Use Firebase Authentication or another properly configured authentication provider.
+
+Use secure backend authorization and organization-level data isolation.
+
+## User roles
+
+Implement four roles.
+
+### 1. Super Admin
+
+Capabilities:
+
+- View all organizations.
+- Create and manage organizations.
+- Create and manage users.
+- Assign organization administrators.
+- Configure system-wide settings.
+- Manage integrations.
+- Monitor system activity.
+- Review audit logs.
+- Manage global policies.
+- Configure subscription plans.
+- Monitor service health.
+
+### 2. Agency Admin
+
+Capabilities:
+
+- Manage agency profile.
+- Create client organizations.
+- Invite team members.
+- Assign marketing managers.
+- View all assigned client campaigns.
+- Approve or reject campaign recommendations.
+- View budget conflicts.
+- Review decision history.
+- Access aggregate agency intelligence.
+- Configure approval policies.
+- Manage client access.
+
+### 3. Marketing Manager
+
+Capabilities:
+
+- View assigned clients.
+- Upload campaign datasets.
+- Import campaign records.
+- Analyse campaigns.
+- Review primary metrics.
+- Review secondary metrics.
+- Use the decision simulator.
+- View creative intelligence.
+- Create experiment proposals.
+- Review evidence records.
+- Generate campaign recommendations.
+- Submit investment proposals for approval.
+
+### 4. Client
+
+Capabilities:
+
+- View only their organization's data.
+- Review campaign performance.
+- View approved budget allocations.
+- Review evidence supporting recommendations.
+- Approve or reject permitted investment proposals.
+- View campaign reports.
+- View experiment results.
+- Review decision history.
+- Download authorized reports.
+
+## Authentication screens
+
+Create:
+
+1. Login.
+2. Register.
+3. Forgot password.
+4. Reset password.
+5. Email verification.
+6. Two-factor authentication setup.
+7. Account invitation acceptance.
+8. Access denied page.
+9. Session expired page.
+10. User profile and security settings.
+
+Login fields:
+- Email.
+- Password.
+- Remember me.
+- Forgot password.
+- Sign in.
+
+Registration fields:
+- Full name.
+- Business email.
+- Organization name.
+- Organization type.
+- Password.
+- Confirm password.
+- Terms acceptance.
+
+Do not allow users to select Super Admin during public registration.
+
+Super Admin access must be provisioned securely.
+
+Implement:
+- Password hashing through the authentication provider.
+- Secure sessions.
+- Role-based permissions.
+- Server-side authorization.
+- Organization-level data separation.
+- Login history.
+- Session revocation.
+- Rate limiting.
+- Audit logs.
+
+---
+
+# PART 4: APPLICATION NAVIGATION
+
+Create the following navigation structure.
+
+1. Overview
+2. Campaign Intelligence
+3. Budget Intelligence
+4. Evidence Center
+5. Creative Intelligence
+6. Experiment Lab
+7. Decision Simulator
+8. Measurement Debt
+9. Decision History
+10. Cross-Client Intelligence
+11. Reports
+12. Integrations
+13. Notifications
+14. Settings
+
+Each section must have a dedicated working page.
+
+Do not create navigation items that lead to empty pages.
+
+---
+
+# PART 5: OVERVIEW DASHBOARD
+
+Create a sophisticated overview dashboard.
+
+Show:
+
+- Total marketing budget.
+- Total allocated budget.
+- Unallocated budget.
+- Active campaigns.
+- Campaigns requiring review.
+- Campaigns with failed constraints.
+- Campaigns with incomplete evidence.
+- Approved investments.
+- Pending approvals.
+- Measurement debt score.
+- Current experiment spending.
+- Potential financial exposure.
+
+Include:
+
+### Budget overview chart
+
+Display:
+- Allocated budget.
+- Unallocated budget.
+- Experiment reserve.
+- Campaign spending.
+
+### Campaign health distribution
+
+Categories:
+- Healthy.
+- Needs attention.
+- Evidence incomplete.
+- Constraint failed.
+- Paused.
+
+### Recent decision activity
+
+Show:
+- Campaign.
+- Decision.
+- Date.
+- Responsible user.
+- Evidence status.
+
+### Critical alerts
+
+Examples:
+- Secondary metric exceeded.
+- Outcome report pending.
+- Budget conflict detected.
+- Campaign evidence expired.
+- Approval required.
+
+All metrics must be derived from actual backend data.
+
+Never invent financial statistics.
+
+If the database is empty, show a meaningful onboarding state.
+
+---
+
+# PART 6: PROOF-CARRYING BUDGET ALLOCATION
+
+This is the primary signature feature.
+
+Every budget recommendation must contain its supporting evidence.
+
+Create a detailed allocation page.
+
+Each recommendation must display:
+
+- Campaign ID.
+- Client.
+- Advertising platform.
+- Ad variant.
+- Placement.
+- Proposed amount.
+- Available budget.
+- Primary objective.
+- Primary metric.
+- Secondary metric.
+- Eligibility status.
+- Evidence completeness.
+- Data freshness.
+- Operational limits.
+- Financial exposure.
+- Recommendation status.
+
+Each recommendation must have a dedicated Proof Record.
+
+## Proof Record structure
+
+Include:
+
+1. Decision ID.
+2. Campaign ID.
+3. Input dataset version.
+4. Decision timestamp.
+5. Evidence cutoff date.
+6. Primary metric calculation.
+7. Secondary metric calculation.
+8. Spending limit verification.
+9. Placement eligibility verification.
+10. Budget reconciliation.
+11. Supporting source references.
+12. Decision rationale.
+13. Approval history.
+
+Provide an expandable evidence panel.
+
+The user must be able to inspect the original supporting records.
+
+Show which checks passed and which failed.
+
+Never mark missing evidence as confirmed.
+
+Distinguish:
+- Confirmed.
+- Pending.
+- Unavailable.
+- Partial.
+- Projected.
+
+Add buttons:
+- View proof.
+- Simulate decision.
+- Submit for approval.
+- Reject recommendation.
+- Export decision record.
+
+---
+
+# PART 7: DECISION REVERSAL SIMULATOR
+
+Build an interactive what-if simulation system.
+
+The user should be able to change:
+
+- Campaign budget.
+- Primary objective.
+- Secondary metric limit.
+- Available outcome evidence.
+- Placement eligibility.
+- Ad spending limit.
+- Campaign deadline.
+- Experiment cost.
+- Data freshness.
+
+After changing an assumption, recalculate the proposed decision.
+
+Show:
+
+Original recommendation.
+Updated recommendation.
+Changed assumptions.
+Reasons for the change.
+Budget difference.
+Financial exposure difference.
+Constraint changes.
+
+Example:
+
+Original:
+Approve ₹50,000.
+
+Changed condition:
+Secondary metric limit tightened.
+
+Updated:
+Hold additional investment.
+
+Explain precisely which rule triggered the change.
+
+Include:
+- Reset simulation.
+- Save scenario.
+- Compare scenarios.
+- Export scenario.
+- View decision boundary.
+
+Important:
+This is a deterministic decision simulation, not a prediction of guaranteed campaign outcomes.
+
+Projected results must be labeled as projections.
+
+---
+
+# PART 8: MEASUREMENT DEBT LEDGER
+
+Build a dedicated measurement-quality management system.
+
+The purpose is to track missing, delayed, incomplete or unreliable campaign evidence.
+
+Create categories:
+
+- Missing outcome report.
+- Pending outcome settlement.
+- Missing denominator.
+- Missing secondary metric.
+- Incomplete attribution.
+- Missing creative metadata.
+- Missing campaign objective.
+- Expired data.
+- Conflicting evidence.
+- Insufficient experiment observations.
+
+Each issue must include:
+
+- Issue ID.
+- Campaign.
+- Missing information.
+- Severity.
+- Financial impact estimate, if supportable.
+- Responsible user.
+- Date detected.
+- Resolution deadline.
+- Current status.
+- Recommended action.
+
+Statuses:
+- Open.
+- Investigating.
+- Waiting for data.
+- Resolved.
+- Accepted risk.
+
+Create a priority queue.
+
+Allow users to:
+- Assign issues.
+- Add comments.
+- Upload supporting information.
+- Change issue status.
+- View issue history.
+
+Do not create arbitrary scores and present them as statistically validated probabilities.
+
+---
+
+# PART 9: BUDGET CONFLICT DETECTOR
+
+Build an organization-wide investment conflict analysis page.
+
+It must evaluate proposed investments against a shared organization budget.
+
+Example:
+
+Google recommendation: ₹2,00,000.
+Meta recommendation: ₹2,00,000.
+TikTok recommendation: ₹1,50,000.
+Available additional budget: ₹5,00,000.
+
+Detect that total proposed spending exceeds the available budget.
+
+Display:
+
+- Total requested.
+- Total available.
+- Budget shortfall.
+- Competing campaigns.
+- Constraint conflicts.
+- Potential opportunity cost.
+- Recommended resolution.
+
+Allow the user to compare:
+- Original allocation.
+- Alternative allocation.
+- Conservative allocation.
+- Experiment-focused allocation.
+
+Use actual business data.
+
+Do not treat advertising platform recommendations as independently verified facts.
+
+---
+
+# PART 10: CREATIVE INTELLIGENCE
+
+Build a dedicated creative intelligence workspace.
+
+Support:
+- Image uploads.
+- Video uploads.
+- Advertisement copy.
+- CTA metadata.
+- Creative version history.
+- Video duration.
+- Scene segmentation.
+- Available engagement timestamps.
+- Creative performance comparisons.
+
+Create a Creative Evidence Timeline.
+
+For each creative:
+
+- Show video preview.
+- Show available timestamp metrics.
+- Show scene boundaries.
+- Show CTA placement.
+- Show retention observations.
+- Show available engagement signals.
+- Link relevant campaign performance records.
+
+For images:
+- Display image preview.
+- Store visual metadata.
+- Allow users to add tags.
+- Compare creative variants.
+
+For videos:
+- Support video metadata extraction.
+- Use FFmpeg or an equivalent backend tool for media processing.
+- Use OpenCV or an appropriate vision service for frame extraction.
+- Use configured vision models only when available.
+
+Do not pretend that an image or video has been analyzed when processing has failed.
+
+Display:
+- Analysis pending.
+- Analysis completed.
+- Analysis failed.
+- Insufficient media data.
+
+Do not claim that a particular scene caused conversions unless the measurement design supports that conclusion.
+
+---
+
+# PART 11: EXPERIMENT BUDGET ESCROW
+
+Build an experiment planning and approval system.
+
+Allow organizations to reserve a separate experimental budget.
+
+Example:
+
+Total budget: ₹1,00,000.
+
+Campaign investment: ₹80,000.
+Experiment reserve: ₹10,000.
+Unallocated reserve: ₹10,000.
+
+The system must check:
+
+- Test hypothesis.
+- Test arms.
+- Changed variable.
+- Held-fixed variables.
+- Available budget.
+- Test cost.
+- Expected duration.
+- Campaign deadline.
+- Measurement availability.
+- Eligibility requirements.
+
+Create an experiment proposal.
+
+Statuses:
+- Draft.
+- Pending approval.
+- Approved.
+- Running.
+- Completed.
+- Cancelled.
+- Inconclusive.
+
+Provide an experiment results page.
+
+Display:
+- Test arms.
+- Observations.
+- Sample sizes.
+- Primary metric.
+- Secondary metric.
+- Confidence interval when statistically supported.
+- Test conclusion.
+- Limitations.
+
+Do not claim statistical significance without an appropriate statistical test.
+
+---
+
+# PART 12: DECISION REPLAY
+
+Create a full decision history system.
+
+Every approved or rejected recommendation must be recorded.
+
+Store:
+
+- Original inputs.
+- Data version.
+- Evidence references.
+- Decision rules.
+- Calculated metrics.
+- Budget allocation.
+- Responsible user.
+- Approval status.
+- Decision timestamp.
+- Later modifications.
+
+Allow users to open an old decision and reconstruct its original conditions.
+
+Provide a comparison between:
+- Original decision.
+- Current decision.
+- Changed evidence.
+- Changed constraints.
+- Changed budget.
+- Changed recommendation.
+
+Never overwrite previous decision records.
+
+Use versioned records and append-only audit history.
+
+---
+
+# PART 13: CAMPAIGN RECOVERY PREDICTOR
+
+Create a campaign diagnosis module.
+
+Classify campaigns as:
+
+- Performing well.
+- Underperforming.
+- Measurement incomplete.
+- Constraint violation.
+- Delivery problem.
+- Creative issue.
+- Potential recovery candidate.
+- Recommended for pause.
+
+The system should identify the reason for the classification.
+
+Provide recovery actions such as:
+
+- Verify conversion measurement.
+- Inspect creative execution.
+- Review audience eligibility.
+- Review placement delivery.
+- Resolve secondary metric violations.
+- Run a controlled creative experiment.
+- Wait for pending outcomes.
+
+Predictions must be labeled as estimates.
+
+Never guarantee campaign recovery.
+
+---
+
+# PART 14: CROSS-CLIENT INTELLIGENCE
+
+Build an agency-level intelligence page.
+
+It should identify aggregated patterns across client campaigns.
+
+Examples:
+- Common missing evidence categories.
+- Frequently failing constraints.
+- Common campaign measurement delays.
+- Aggregate creative performance patterns.
+- Experiment completion rates.
+- Budget conflict frequency.
+
+Strictly enforce client isolation.
+
+A client must never see another client's confidential:
+- Budget.
+- Campaign.
+- Revenue.
+- Audience.
+- Creative assets.
+- Performance data.
+
+Only approved, aggregated and privacy-protected information may be used for cross-client analysis.
+
+Include minimum aggregation thresholds and access controls.
+
+---
+
+# PART 15: DECISION RISK INSPECTOR
+
+Create a risk analysis panel for every major recommendation.
+
+Display separate dimensions:
+
+1. Evidence completeness.
+2. Data freshness.
+3. Measurement reliability.
+4. Statistical uncertainty.
+5. Constraint compliance.
+6. Financial exposure.
+7. Operational feasibility.
+
+Use clear labels:
+
+- Low concern.
+- Moderate concern.
+- High concern.
+- Critical concern.
+
+Show the exact reason for each rating.
+
+Do not combine unrelated indicators into an arbitrary probability of success.
+
+---
+
+# PART 16: REPORTING AND EXPORTS
+
+Create reports for:
+
+- Campaign performance.
+- Budget allocation.
+- Evidence quality.
+- Measurement debt.
+- Creative analysis.
+- Experiment results.
+- Decision history.
+- Client performance.
+- Agency performance.
+
+Provide:
+- Date filters.
+- Client filters.
+- Campaign filters.
+- Objective filters.
+- Export to CSV.
+- Export to XLSX.
+- PDF reporting when requested.
+
+Every report must use real stored data.
+
+---
+
+# PART 17: INTEGRATIONS
+
+Create an integration management page.
+
+Prepare integration interfaces for:
+
+- Google Ads.
+- Meta Ads.
+- TikTok Ads.
+- Amazon Ads.
+- LinkedIn Ads.
+- Apple Ads.
+- Google Analytics 4.
+- AppsFlyer.
+- Adjust.
+- HubSpot.
+- Salesforce.
+
+For each integration show:
+
+- Connected.
+- Not connected.
+- Authentication required.
+- Syncing.
+- Sync failed.
+- Last successful sync.
+
+Do not display a connected status until authentication and a successful test request have occurred.
+
+Never fabricate API responses.
+
+Store credentials securely on the backend.
+
+Do not expose API keys in frontend code.
+
+---
+
+# PART 18: DATABASE DESIGN
+
+Create a structured database.
+
+Suggested tables:
+
+users
+organizations
+organization_members
+clients
+campaigns
+campaign_requests
+advertising_platforms
+advertisements
+creative_assets
+placements
+campaign_scopes
+delivery_records
+outcome_records
+secondary_metrics
+budget_allocations
+allocation_proofs
+evidence_records
+measurement_debt
+budget_conflicts
+experiments
+experiment_arms
+experiment_results
+decision_scenarios
+decision_history
+approval_records
+notifications
+integrations
+audit_logs
+
+Use foreign keys.
+
+Add appropriate indexes.
+
+Use organization_id for organization-level isolation.
+
+Store timestamps in a consistent format.
+
+Support data versioning.
+
+---
+
+# PART 19: BACKEND AND API
+
+Use Python FastAPI for the backend.
+
+Create modular services:
+
+- Authentication service.
+- Organization service.
+- Campaign ingestion service.
+- Evidence service.
+- Decision engine.
+- Budget allocation service.
+- Creative analysis service.
+- Experiment service.
+- Decision replay service.
+- Reporting service.
+- Notification service.
+
+Suggested API routes:
+
+POST /api/auth/login
+POST /api/auth/register
+POST /api/auth/forgot-password
+
+GET /api/dashboard/overview
+
+GET /api/campaigns
+POST /api/campaigns/import
+GET /api/campaigns/{id}
+
+GET /api/allocations
+POST /api/allocations/simulate
+POST /api/allocations/approve
+POST /api/allocations/reject
+
+GET /api/evidence
+GET /api/evidence/{id}
+
+GET /api/measurement-debt
+POST /api/measurement-debt/{id}/assign
+
+GET /api/budget-conflicts
+POST /api/budget-conflicts/simulate
+
+GET /api/creative
+POST /api/creative/upload
+
+GET /api/experiments
+POST /api/experiments
+POST /api/experiments/{id}/approve
+
+GET /api/decisions
+GET /api/decisions/{id}/replay
+
+GET /api/integrations
+POST /api/integrations/{provider}/connect
+
+Implement:
+- Input validation.
+- Error handling.
+- Authentication middleware.
+- Role authorization.
+- Rate limiting.
+- Pagination.
+- Logging.
+- API documentation.
+
+---
+
+# PART 20: INTEGRATE THE EXISTING HACKERRANK CAMPAIGN ENGINE
+
+The existing campaign decision engine must be treated as the starting analytical component.
+
+Do not discard or replace its existing work without reviewing it.
+
+The existing dataset includes:
+
+- marketing_requests.csv
+- campaign briefs
+- ads.sqlite
+- case_scopes.sqlite
+- delivery_report.sqlite
+- outcome_reports.sqlite
+- secondary_reports.sqlite
+- ad_limits.sqlite
+- ab_tests.sqlite
+- video_segment_metrics.sqlite
+
+The campaign engine must retain its existing support for:
+
+- Case ID processing.
+- Campaign ID retrieval.
+- As-of date filtering.
+- Primary campaign objectives.
+- Secondary metric constraints.
+- Budget allocation.
+- Placement eligibility.
+- Spending limits.
+- Evidence references.
+- A/B comparisons.
+- Structured CSV output.
+
+Add the new features as separate modular services.
+
+Do not silently change the original challenge output schema.
+
+Keep the official HackerRank output generation separate from the website's expanded database and analytics features.
+
+The website may have additional fields and functionality, but the original challenge output must remain compatible with its required format.
+
+Do not use the official sample output as hardcoded answers for scored cases.
+
+---
+
+# PART 21: DATA QUALITY AND HONESTY
+
+This is a mandatory requirement.
+
+Do not generate fake campaign results.
+
+Do not generate fake revenue.
+
+Do not invent conversion numbers.
+
+Do not claim an advertising platform is connected unless it is genuinely connected.
+
+Do not mark a campaign successful when evidence is missing.
+
+Do not generate fake A/B test significance.
+
+Do not create fake user accounts.
+
+Do not use hardcoded demo credentials.
+
+If the application is empty, show a professional onboarding screen.
+
+If data is unavailable, display the correct unavailable state.
+
+If data is pending, display pending.
+
+If an integration fails, display the failure.
+
+Use sample data only in a clearly marked sandbox workspace.
+
+Never mix sandbox data with real organization data.
+
+---
+
+# PART 22: SECURITY
+
+Implement:
+
+- Secure authentication.
+- Role-based access control.
+- Organization-level data isolation.
+- Server-side authorization.
+- Secure file uploads.
+- File type and size validation.
+- API rate limiting.
+- Audit logs.
+- Secure credential storage.
+- Session management.
+- Protection against unauthorized data access.
+- Input sanitization.
+- Error handling without exposing secrets.
+
+Use least-privilege permissions.
+
+---
+
+# PART 23: ONBOARDING
+
+When a new organization registers, guide the administrator through:
+
+1. Create organization.
+2. Select organization type.
+3. Invite team members.
+4. Create or import clients.
+5. Connect advertising platforms.
+6. Upload campaign data.
+7. Define business objectives.
+8. Configure secondary constraints.
+9. Set organization budgets.
+10. Review the first campaign analysis.
+
+Show onboarding progress.
+
+Do not require an external advertising integration to explore the platform's available sample workspace.
+
+---
+
+# PART 24: RESPONSIVE EXPERIENCE
+
+Desktop:
+
+Prioritize detailed analytics, multi-campaign comparisons, evidence inspection and financial simulations.
+
+Tablet:
+
+Prioritize campaign management, approvals and reporting.
+
+Mobile:
+
+Prioritize:
+- Notifications.
+- Approval workflows.
+- Campaign status.
+- Budget alerts.
+- Evidence review.
+- Decision summaries.
+
+Make the entire application responsive.
+
+Do not simply shrink the desktop layout.
+
+---
+
+# PART 25: TESTING REQUIREMENTS
+
+Test all major features.
+
+Authentication:
+- Valid login.
+- Invalid login.
+- Password reset.
+- Role authorization.
+- Session expiry.
+
+Campaign engine:
+- Valid campaign.
+- Missing evidence.
+- Failed secondary constraint.
+- Ineligible placement.
+- Insufficient budget.
+
+Decision simulator:
+- Changed budget.
+- Changed secondary limit.
+- Changed evidence status.
+- Changed eligibility.
+
+Measurement debt:
+- Create issue.
+- Assign issue.
+- Resolve issue.
+
+Budget conflict:
+- Overspending.
+- Alternative allocation.
+- Insufficient evidence.
+
+Decision replay:
+- Retrieve previous decision.
+- Compare old and current decision.
+
+Experiments:
+- Create experiment.
+- Approve experiment.
+- Record results.
+- Handle inconclusive results.
+
+Security:
+- Cross-client access denial.
+- Unauthorized role access.
+- Invalid API requests.
+
+---
+
+# PART 26: IMPLEMENTATION ORDER
+
+Do not attempt to create all features as disconnected mock pages.
+
+Implement in stages.
+
+Stage 1:
+- Project setup.
+- Authentication.
+- User roles.
+- Organization structure.
+- Main navigation.
+- Design system.
+
+Stage 2:
+- Campaign ingestion.
+- Dashboard.
+- Campaign intelligence.
+- Existing Python engine integration.
+
+Stage 3:
+- Proof-Carrying Budget Allocation.
+- Evidence Center.
+- Measurement Debt Ledger.
+- Decision Risk Inspector.
+
+Stage 4:
+- Budget Conflict Detector.
+- Decision Reversal Simulator.
+- Approval workflows.
+
+Stage 5:
+- Creative Intelligence.
+- Experiment Budget Escrow.
+- Decision Replay.
+
+Stage 6:
+- Campaign Recovery Predictor.
+- Cross-Client Intelligence.
+- Integrations.
+
+Stage 7:
+- Reports.
+- Notifications.
+- Mobile responsiveness.
+- Security testing.
+- Performance optimization.
+
+Complete and test each stage before proceeding.
+
+---
+
+# FINAL ACCEPTANCE CRITERIA
+
+The project is not complete merely because the website looks attractive.
+
+The following conditions must be satisfied:
+
+1. All login and registration flows work.
+2. All four roles have appropriate permissions.
+3. Organization data is isolated.
+4. Dashboard data comes from the backend.
+5. Campaign uploads are functional.
+6. Existing Python campaign logic is integrated.
+7. Budget allocations are explainable.
+8. Evidence records are inspectable.
+9. Decision simulations recalculate correctly.
+10. Measurement debt issues can be managed.
+11. Budget conflicts are detected.
+12. Creative assets can be uploaded and inspected.
+13. Experiments can be created and managed.
+14. Decision history can be replayed.
+15. Reports use actual stored data.
+16. Integrations show honest connection status.
+17. No hardcoded demo credentials exist.
+18. No fake campaign results are presented as real.
+19. All important screens work on desktop and mobile.
+20. Errors and loading states are handled properly.
+
+Before declaring completion, provide an implementation report containing:
+
+- Features completed.
+- Features partially completed.
+- Features not completed.
+- APIs implemented.
+- Database tables implemented.
+- Authentication status.
+- Tests executed.
+- Test results.
+- Known limitations.
+
+Do not claim that a feature is complete unless its actual functionality has been implemented and tested.
+
+The final product should look and behave like a premium, professional, production-oriented SaaS platform.
+
+Build MarketMind AI as a coherent product whose defining purpose is to make marketing investment decisions explainable, evidence-backed, reversible, measurable and accountable.

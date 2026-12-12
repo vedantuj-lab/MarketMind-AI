@@ -1,0 +1,58 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-serif: "DM Serif Display", Georgia, serif;
+  --font-display: "DM Serif Display", Georgia, serif;
+  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --mm-bg: #F4F3EF;
+  --mm-surface: #FFFFFF;
+  --mm-border: #E2E1DA;
+  --mm-text: #20272B;
+  --mm-muted: #747C7D;
+  --mm-nav: #202A2D;
+  --mm-emerald: #356C5B;
+  --mm-copper: #B77D61;
+  --mm-gold: #C5A978;
+  --mm-blue: #667D9B;
+  --mm-lavender: #9589AC;
+  --mm-terracotta: #C47D65;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--mm-bg);
+    color: var(--mm-text);
+    scroll-behavior: smooth;
+  }
+
+  .font-display,
+  .font-serif {
+    font-family: var(--font-serif);
+  }
+
+  .font-mono,
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.mm-subtle-grid {
+  background-image: linear-gradient(to right, rgba(32, 39, 43, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(32, 39, 43, 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

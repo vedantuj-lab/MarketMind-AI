@@ -1,0 +1,1666 @@
+# MARKETMIND AI
+## Premium UI/UX Design and Frontend Development Specification
+
+### PRODUCT IDENTITY
+
+Product: MarketMind AI
+
+Full name: Evidence Intelligence, Campaign Governance & Marketing Decision Platform.
+
+Tagline: Don't Just Optimize Campaigns. Prove Every Decision.
+
+Create an exceptionally polished, premium, modern and realistic SaaS web application.
+
+The application must have its own recognizable visual identity.
+
+It must not resemble a generic AI-generated dashboard, basic admin template, ordinary CRM, or simple marketing analytics website.
+
+The design quality should be comparable to premium commercial products such as Linear, Stripe, Ramp, Arc, Vercel, Framer and modern enterprise financial intelligence platforms.
+
+However, do not copy their layouts or branding.
+
+Use them as design-quality references only.
+
+Create an original MarketMind AI design language.
+
+The application must be designed for:
+
+1. Desktop web.
+2. Laptop screens.
+3. Tablet browsers.
+4. Mobile web browsers.
+5. Small-screen mobile devices.
+
+The mobile experience must be deliberately designed rather than simply shrinking the desktop layout.
+
+The application should look like a real product that a marketing agency or business could use every day.
+
+---
+
+# 1. DESIGN PHILOSOPHY
+
+The visual identity must communicate five things:
+
+- Intelligence.
+- Financial precision.
+- Trust.
+- Creativity.
+- Control.
+
+Avoid the following:
+
+- Generic dashboard templates.
+- Oversized cards everywhere.
+- Excessive rounded rectangles.
+- Plain blue-and-white interfaces.
+- Generic purple AI dashboards.
+- Excessive gradients on every element.
+- Neon colours everywhere.
+- Unnecessary 3D objects.
+- Generic AI illustrations.
+- Random stock photographs.
+- Decorative charts without meaning.
+- Fake buttons.
+- Repetitive layouts.
+- Large empty spaces without purpose.
+- Excessive glassmorphism.
+
+Use a sophisticated combination of editorial typography, layered surfaces, subtle textures, carefully selected gradients, fine borders, visual depth and meaningful motion.
+
+The design should feel premium without becoming visually confusing.
+
+Use whitespace intelligently.
+
+Prioritize information density where the user is analysing data and visual storytelling where the user is discovering the product.
+
+---
+
+# 2. BRAND IDENTITY AND LOGO
+
+Create a distinctive logo for MarketMind AI.
+
+Do not use a generic brain icon, robot head, circuit-board icon or ordinary artificial intelligence symbol.
+
+## Logo concept
+
+Create a custom symbol combining:
+
+- A precise decision pathway.
+- A subtle analytical signal.
+- A connected evidence structure.
+- A directional movement representing decision-making.
+
+The logo should visually communicate the transformation of evidence into an intelligent decision.
+
+Suggested concept:
+
+A distinctive geometric mark made from several connected curved paths that converge into one precise focal point.
+
+It should be recognizable even at small sizes.
+
+Use a sophisticated gradient involving:
+
+- Deep petrol green.
+- Muted jade.
+- Warm champagne.
+- Soft copper.
+- Dark graphite.
+
+The wordmark should read:
+
+MARKETMIND
+
+AI can appear as a small secondary identifier.
+
+Create the following logo variations:
+
+1. Full horizontal logo.
+2. Compact symbol.
+3. White version for dark backgrounds.
+4. Dark version for light backgrounds.
+5. Favicon.
+6. Mobile application icon.
+
+The logo must be implemented as SVG or CSS-based vector artwork wherever possible.
+
+Do not rely on an external image URL for the main logo.
+
+Create a small brand guide containing:
+
+- Logo usage.
+- Brand colours.
+- Typography.
+- Spacing.
+- Icon style.
+- Background treatments.
+
+---
+
+# 3. GLOBAL COLOUR SYSTEM
+
+Do not use the same colours for every section.
+
+Create different colour personalities for different workspaces.
+
+However, maintain a consistent design language.
+
+## Brand colours
+
+Primary graphite:
+#202B30
+
+Deep petrol:
+#173E3A
+
+Muted jade:
+#558A78
+
+Champagne:
+#D9BD91
+
+Soft copper:
+#C68E72
+
+Warm ivory:
+#F6F3ED
+
+Cool mist:
+#EDF1EF
+
+Slate:
+#778582
+
+These colours establish the identity.
+
+## Section-specific colour systems
+
+### Landing page
+
+Use:
+- Deep petrol.
+- Forest green.
+- Warm ivory.
+- Champagne.
+- Muted copper.
+- Dusty sage.
+- Soft metallic gold.
+
+Use layered gradient compositions.
+
+Avoid a single flat background.
+
+### Authentication pages
+
+Use:
+- Midnight graphite.
+- Deep plum.
+- Muted lavender.
+- Burnished copper.
+- Warm pearl.
+- Dusty rose.
+
+Use a more intimate, focused design.
+
+### Main overview
+
+Use:
+- Warm ivory.
+- Graphite.
+- Deep petrol.
+- Muted sage.
+- Champagne accents.
+
+Keep the overview professional and restrained.
+
+### Campaign Intelligence
+
+Use:
+- Ink navy.
+- Muted periwinkle.
+- Dusty blue.
+- Pale lavender.
+- Soft silver.
+
+The section should feel analytical.
+
+### Budget Intelligence
+
+Use:
+- Deep emerald.
+- Jade.
+- Warm champagne.
+- Muted copper.
+- Pale mint.
+
+The section should feel financially precise.
+
+### Evidence Center
+
+Use:
+- Warm parchment.
+- Graphite.
+- Antique brass.
+- Muted olive.
+- Dusty beige.
+
+The section should feel like an evidence archive.
+
+### Creative Intelligence
+
+Use:
+- Deep aubergine.
+- Coral.
+- Rosewood.
+- Muted apricot.
+- Soft lavender.
+- Champagne.
+
+This section should feel visually expressive.
+
+### Experiment Lab
+
+Use:
+- Deep indigo.
+- Orchid.
+- Dusty violet.
+- Soft cyan.
+- Pale lilac.
+
+It should communicate experimentation and discovery.
+
+### Measurement Debt
+
+Use:
+- Warm sand.
+- Burnt sienna.
+- Terracotta.
+- Muted amber.
+- Dark charcoal.
+
+Avoid alarming red everywhere.
+
+### Decision Simulator
+
+Use:
+- Graphite.
+- Petrol.
+- Electric jade.
+- Warm silver.
+- Champagne.
+
+It should feel like a financial simulation workspace.
+
+### Decision History
+
+Use:
+- Slate.
+- Deep navy.
+- Silver.
+- Dusty blue.
+- Muted gold.
+
+It should feel structured and archival.
+
+Do not make every page visually identical.
+
+---
+
+# 4. TYPOGRAPHY SYSTEM
+
+Use a carefully selected typography combination.
+
+Recommended:
+
+Display headings:
+DM Serif Display or Instrument Serif.
+
+Primary interface:
+Inter or Manrope.
+
+Data and numbers:
+IBM Plex Mono.
+
+Optional secondary typography:
+Plus Jakarta Sans.
+
+Use typography with clear hierarchy.
+
+Large display headings should have character and personality.
+
+Numbers should be highly readable.
+
+Use tabular numerals for financial figures.
+
+Avoid excessive bold text.
+
+Avoid using the same font size everywhere.
+
+Example hierarchy:
+
+Landing hero:
+64–82px desktop.
+
+Landing hero mobile:
+38–46px.
+
+Section title:
+32–42px desktop.
+
+Workspace page title:
+27–34px.
+
+Card title:
+15–19px.
+
+Body:
+14–16px.
+
+Metadata:
+11–13px.
+
+Financial values:
+24–36px depending on importance.
+
+Make responsive adjustments automatically.
+
+---
+
+# 5. LANDING PAGE
+
+This is one of the most important pages.
+
+Create an exceptional marketing website experience.
+
+The first screen must immediately communicate the product's value.
+
+Do not create an ordinary hero section with a heading, paragraph and two buttons.
+
+Build an editorial-style hero with visual depth.
+
+## 5.1 Navigation
+
+Create a floating navigation bar.
+
+Logo on the left.
+
+Navigation links:
+
+- Platform.
+- Intelligence.
+- Solutions.
+- How It Works.
+- Research.
+- Pricing.
+
+Right side:
+
+- Sign In.
+- Request Access.
+
+The navigation should initially have a subtle transparent background.
+
+When the user scrolls, transition into a refined translucent surface with a subtle blur and thin border.
+
+Add smooth hover states.
+
+On mobile, use a custom animated menu.
+
+Do not use a generic oversized hamburger overlay.
+
+## 5.2 Hero section
+
+Create an asymmetric editorial layout.
+
+Left side:
+
+Small eyebrow:
+
+EVIDENCE-FIRST MARKETING INTELLIGENCE
+
+Main heading:
+
+"Your Marketing Budget Deserves Better Decisions."
+
+Use a two-line composition.
+
+Emphasize "Better Decisions" with a refined gradient or contrasting display typography.
+
+Supporting paragraph:
+
+"MarketMind AI connects campaign evidence, financial constraints and creative intelligence to explain where your next marketing investment belongs."
+
+Buttons:
+
+Explore the Platform
+
+See How Decisions Work
+
+Below the buttons, show subtle supporting indicators:
+
+- Evidence-backed decisions.
+- Cross-platform intelligence.
+- Reproducible recommendations.
+
+Right side:
+
+Create an original animated campaign intelligence composition.
+
+This must not be a generic dashboard screenshot.
+
+Build a floating decision map showing:
+
+Campaign nodes.
+Evidence connections.
+Budget pathways.
+Verified signals.
+Decision outcomes.
+
+Use SVG and CSS.
+
+Use curved paths connecting different nodes.
+
+Add subtle flowing particles along selected paths.
+
+Animate the paths slowly.
+
+Use a central MarketMind decision node.
+
+Add a small floating evidence panel with:
+
+CAMPAIGN A
+
+Evidence status: Verified
+
+Budget decision: Approved
+
+Constraint check: Passed
+
+Do not present this as a real customer result.
+
+Label it as an illustrative product preview.
+
+The composition should look like a sophisticated financial intelligence system.
+
+## 5.3 Hero background
+
+Use a layered composition:
+
+- Deep petrol gradient.
+- Subtle radial lighting.
+- Fine grain texture.
+- Abstract analytical lines.
+- Soft copper accents.
+- Faint geometric patterns.
+
+Do not use 3D objects.
+
+Do not use random AI-generated technology backgrounds.
+
+## 5.4 Scrolling transition
+
+When scrolling from the hero, use a subtle animated transition.
+
+The hero visual can gradually transform into the product explanation section.
+
+Use scroll-triggered animation.
+
+Do not make scrolling slow or difficult.
+
+## 5.5 Product problem section
+
+Heading:
+
+"Marketing Platforms Optimize. But Who Questions the Decision?"
+
+Use a split layout.
+
+Left:
+
+Explain the challenge:
+
+- Conflicting platform recommendations.
+- Incomplete conversion evidence.
+- Budget competition.
+- Delayed reporting.
+- Unverified performance.
+- Decisions without reproducible explanations.
+
+Right:
+
+Create an animated comparison.
+
+Conventional recommendation:
+
+Increase budget.
+
+MarketMind AI:
+
+Check evidence.
+Verify constraints.
+Inspect financial exposure.
+Simulate alternatives.
+Explain the decision.
+
+Use subtle motion to reveal each step.
+
+## 5.6 Signature features section
+
+Create a visually rich section.
+
+Do not use ten identical feature cards.
+
+Use an asymmetric grid.
+
+Feature 1:
+Proof-Carrying Budget Allocation.
+
+Feature 2:
+Decision Reversal Simulator.
+
+Feature 3:
+Measurement Debt Ledger.
+
+Feature 4:
+Budget Conflict Detector.
+
+Feature 5:
+Creative Evidence Timeline.
+
+Feature 6:
+Experiment Budget Escrow.
+
+Feature 7:
+Decision Replay.
+
+Feature 8:
+Campaign Recovery Intelligence.
+
+Use different visual compositions for each feature.
+
+Some sections can use:
+- Split-screen layouts.
+- Large typographic statements.
+- Interactive diagrams.
+- Animated evidence pathways.
+- Miniature application previews.
+
+When hovering over a feature, slightly reveal its visual demonstration.
+
+Do not overuse cards.
+
+## 5.7 Interactive product demonstration
+
+Create a section called:
+
+"See How a Decision Becomes Defensible."
+
+Create a functional interactive demonstration.
+
+The user selects:
+
+- Campaign.
+- Budget.
+- Primary objective.
+- Secondary metric.
+
+The interface shows:
+
+1. Available evidence.
+2. Constraint verification.
+3. Financial evaluation.
+4. Proposed decision.
+5. Reasons for the decision.
+
+Changing an input must update the demonstration.
+
+Use clearly marked illustrative data.
+
+## 5.8 Product workflow
+
+Show the complete workflow:
+
+CONNECT
+
+Collect advertising and business evidence.
+
+VERIFY
+
+Inspect evidence quality and constraints.
+
+EVALUATE
+
+Compare performance and financial exposure.
+
+DECIDE
+
+Recommend an investment action.
+
+REPLAY
+
+Reconstruct and review the decision.
+
+Create an animated horizontal process on desktop.
+
+Convert it into a vertical connected timeline on mobile.
+
+## 5.9 Competitive positioning
+
+Create a section:
+
+"Not Another Campaign Dashboard."
+
+Explain the differences between:
+
+- Advertising optimization.
+- Marketing analytics.
+- Attribution.
+- Evidence-first decision governance.
+
+Use a sophisticated comparison layout.
+
+Do not make unsupported claims that competitors cannot perform certain functions.
+
+Explain MarketMind AI's particular focus rather than attacking competing products.
+
+## 5.10 Final CTA
+
+Create a visually impressive final section.
+
+Heading:
+
+"Make Every Marketing Decision Accountable."
+
+Button:
+
+Explore MarketMind AI.
+
+Secondary link:
+
+Talk to the Team.
+
+Use a dark petrol background with warm champagne highlights.
+
+---
+
+# 6. AUTHENTICATION DESIGN
+
+Authentication must look like a premium product experience.
+
+Do not use a plain white form in the middle of the screen.
+
+Create different visual compositions.
+
+## 6.1 Login page
+
+Desktop layout:
+
+Left side:
+A large visual brand composition.
+
+Right side:
+Focused login form.
+
+Left side background:
+Dark graphite transitioning into deep plum and petrol.
+
+Create an animated abstract evidence pathway.
+
+Display:
+
+"Good decisions begin with better evidence."
+
+Below it, show three concise product principles:
+
+- Evidence over assumptions.
+- Clarity over complexity.
+- Decisions over dashboards.
+
+Right side:
+
+Welcome back.
+
+Sign in to your MarketMind workspace.
+
+Fields:
+- Work email.
+- Password.
+- Remember me.
+- Forgot password.
+
+Button:
+Sign In.
+
+Include:
+- Password visibility control.
+- Loading state.
+- Invalid credentials state.
+- Authentication success state.
+
+Do not use fake login credentials.
+
+## 6.2 Registration
+
+Create a multi-step registration experience.
+
+Step 1:
+Personal information.
+
+Step 2:
+Organization information.
+
+Step 3:
+Workspace type.
+
+Step 4:
+Invite teammates.
+
+Step 5:
+Complete setup.
+
+Use a horizontal progress indicator on desktop.
+
+Use a vertical or compact progress indicator on mobile.
+
+## 6.3 Role-specific experience
+
+The platform must support:
+
+Super Admin.
+Agency Admin.
+Marketing Manager.
+Client.
+
+Each role should receive an appropriate navigation system and permitted screens.
+
+Do not merely change the heading while displaying identical permissions.
+
+---
+
+# 7. MAIN APPLICATION SHELL
+
+After login, create a refined application environment.
+
+Desktop:
+
+Left sidebar:
+Compact and collapsible.
+
+Top navigation:
+Workspace selector.
+Search.
+Date range.
+Notifications.
+Help.
+Profile.
+
+Main workspace:
+Dynamic content.
+
+Use subtle transitions between sections.
+
+The sidebar should not dominate the interface.
+
+Use a custom icon family.
+
+Prefer Lucide icons with consistent stroke width.
+
+Navigation:
+
+- Overview.
+- Campaign Intelligence.
+- Budget Intelligence.
+- Evidence Center.
+- Creative Intelligence.
+- Experiment Lab.
+- Decision Simulator.
+- Measurement Debt.
+- Decision History.
+- Cross-Client Intelligence.
+- Reports.
+- Integrations.
+
+Each section must have its own visual identity.
+
+---
+
+# 8. OVERVIEW PAGE
+
+Do not create a generic KPI card dashboard.
+
+Design it as a decision workspace.
+
+At the top:
+
+Good morning, [User].
+
+Below:
+
+"Here is what needs your attention today."
+
+Show a prioritized decision queue.
+
+Example items:
+
+1. Campaign requiring approval.
+2. Secondary metric violation.
+3. Missing outcome report.
+4. Conflicting budget recommendations.
+5. Experiment approaching deadline.
+
+Create a visually strong financial summary.
+
+Use compact metrics with explanatory labels.
+
+Create a budget allocation visualization.
+
+Use a segmented horizontal allocation map.
+
+Each segment must be interactive.
+
+On hover or tap, show:
+
+Campaign name.
+Allocated amount.
+Budget share.
+Evidence status.
+Decision status.
+
+Create a campaign health matrix.
+
+Do not use only generic pie charts.
+
+Use a meaningful visual structure.
+
+Create a recent decisions timeline.
+
+Each event should show:
+- User.
+- Campaign.
+- Decision.
+- Date.
+- Evidence status.
+
+Use actual backend data.
+
+If no real data is available, show a sandbox workspace with an explicit label.
+
+---
+
+# 9. CAMPAIGN INTELLIGENCE UI
+
+This page must feel like an analytical workspace.
+
+Do not create a basic campaign list with edit and delete buttons.
+
+Create a multi-dimensional campaign exploration interface.
+
+Top area:
+
+Campaign Intelligence.
+
+Subtitle:
+
+"Understand what is working, what is uncertain, and what deserves investment."
+
+Add filters:
+
+- Client.
+- Advertising platform.
+- Campaign objective.
+- Date range.
+- Evidence status.
+- Performance status.
+
+Main layout:
+
+Left:
+Campaign filter panel.
+
+Center:
+Interactive performance visualization.
+
+Right:
+Selected campaign intelligence panel.
+
+The performance visualization must support:
+
+- Cost per outcome.
+- Confirmed outcomes.
+- Net value.
+- Spend.
+- Secondary metric performance.
+
+Allow users to switch metrics.
+
+Add hover tooltips.
+
+Clicking a data point should open a contextual panel with the underlying evidence.
+
+Provide a detailed campaign page with tabs:
+
+Overview.
+Performance.
+Delivery.
+Outcomes.
+Secondary Metrics.
+Creative.
+Evidence.
+Decisions.
+
+Make tab transitions smooth.
+
+---
+
+# 10. BUDGET INTELLIGENCE UI
+
+Create a financial decision-making workspace.
+
+Use a deep emerald and champagne colour system.
+
+Do not make it look like a standard spreadsheet.
+
+Create:
+
+- Budget distribution map.
+- Investment priority ranking.
+- Unallocated reserve.
+- Budget conflict visualization.
+- Proposed allocation comparison.
+- Financial exposure panel.
+
+The budget map should be interactive.
+
+Selecting a campaign should highlight its funding pathway.
+
+Show:
+
+Current allocation.
+Recommended allocation.
+Change.
+Reason.
+Evidence status.
+
+Use clear currency formatting.
+
+Support different currencies.
+
+Never assume every client uses USD or INR.
+
+Use the organization's configured currency.
+
+---
+
+# 11. EVIDENCE CENTER UI
+
+Create an evidence archive with a refined editorial design.
+
+The page should resemble a professional research and audit workspace.
+
+Use:
+
+- Source timeline.
+- Evidence groups.
+- Source metadata.
+- Publication dates.
+- Measurement windows.
+- Outcome definitions.
+- Data freshness.
+- Verification status.
+
+Create a source detail drawer.
+
+When a source is selected, show:
+
+Original source identifier.
+Campaign association.
+Measurement definition.
+Date range.
+Publication timestamp.
+Data quality.
+Related decisions.
+
+Add an evidence relationship graph.
+
+The graph should show connections between:
+
+Campaign.
+Advertisement.
+Delivery record.
+Outcome report.
+Secondary metric.
+Decision.
+
+Make graph nodes interactive.
+
+Do not show fake source records.
+
+---
+
+# 12. CREATIVE INTELLIGENCE UI
+
+This section should be visually different from financial pages.
+
+Use a creative studio-inspired design.
+
+Create:
+
+- Creative gallery.
+- Image and video previews.
+- Creative version comparison.
+- Video timeline.
+- Engagement markers.
+- CTA analysis.
+- Creative evidence.
+
+For video:
+
+Show a horizontal timeline.
+
+Use timestamp markers.
+
+Selecting a marker should update:
+
+Video position.
+Metric tooltip.
+Related engagement evidence.
+Observation details.
+
+For images:
+
+Use an editorial image grid.
+
+Show:
+- Creative name.
+- Version.
+- Campaign.
+- Available performance.
+- Review status.
+
+Allow comparison between two or more creative variants.
+
+Use smooth transitions.
+
+Do not claim to analyse assets until the backend processing has succeeded.
+
+---
+
+# 13. EXPERIMENT LAB UI
+
+Design this section like a sophisticated research environment.
+
+Use indigo, muted violet and soft cyan.
+
+Create:
+
+Experiment workspace.
+
+Show:
+
+- Active experiments.
+- Proposed experiments.
+- Completed experiments.
+- Inconclusive experiments.
+- Experimental budget.
+
+Each experiment should have a dedicated detail page.
+
+Display:
+
+Hypothesis.
+Test arms.
+Changed variable.
+Held-fixed variables.
+Budget.
+Duration.
+Sample size.
+Measurement status.
+Results.
+
+Create a comparison visualization.
+
+Use confidence intervals only when appropriate statistical calculations exist.
+
+Make each chart interactive.
+
+Selecting an experiment arm should reveal its details.
+
+---
+
+# 14. DECISION SIMULATOR UI
+
+This should be one of the most impressive pages.
+
+Design it like a premium financial modelling workspace.
+
+Use dark graphite, petrol and restrained jade.
+
+Create a split-screen layout.
+
+Left:
+
+Adjustable assumptions.
+
+- Budget.
+- Primary metric.
+- Secondary limit.
+- Evidence status.
+- Placement eligibility.
+- Deadline.
+
+Right:
+
+Live decision result.
+
+Show:
+
+Original recommendation.
+Simulated recommendation.
+Budget difference.
+Changed constraints.
+Decision explanation.
+
+Use animated transitions when values change.
+
+Include an original-versus-simulated comparison.
+
+Make the changes visually obvious.
+
+Do not animate numbers so aggressively that they become difficult to read.
+
+---
+
+# 15. MEASUREMENT DEBT UI
+
+Design it as an investigation and resolution workspace.
+
+Use warm sand, terracotta, muted amber and graphite.
+
+Display:
+
+- Critical missing evidence.
+- Delayed reports.
+- Incomplete measurements.
+- Conflicting records.
+- Assigned investigations.
+
+Create a prioritized queue.
+
+Selecting an issue should open a detailed investigation panel.
+
+Include:
+
+- Issue history.
+- Responsible person.
+- Related campaign.
+- Potential financial impact.
+- Resolution steps.
+- Comments.
+- Attachments.
+
+The interface should feel like a professional operational investigation tool.
+
+---
+
+# 16. DECISION HISTORY UI
+
+Create an audit-style interface.
+
+Use slate, navy, silver and muted gold.
+
+Show a chronological decision timeline.
+
+Each decision should have:
+
+Decision ID.
+Campaign.
+Date.
+Responsible user.
+Decision outcome.
+Evidence status.
+Approval status.
+
+Selecting a decision should open a full replay page.
+
+Use a comparison layout:
+
+Original decision versus current conditions.
+
+Highlight changes in:
+
+- Budget.
+- Evidence.
+- Metrics.
+- Constraints.
+- Recommendation.
+
+Make the decision history feel trustworthy and permanent.
+
+---
+
+# 17. CROSS-CLIENT INTELLIGENCE UI
+
+Design this as an agency intelligence workspace.
+
+Show aggregated insights.
+
+Examples:
+
+- Common measurement problems.
+- Frequent constraint violations.
+- Campaign performance patterns.
+- Experiment completion.
+- Budget conflict frequency.
+
+Use a privacy-conscious interface.
+
+Do not reveal one client's confidential data to another.
+
+Show only permitted aggregate information.
+
+Use elegant analytical visualizations.
+
+---
+
+# 18. CHART AND DATA VISUALIZATION SYSTEM
+
+All charts must be meaningful and interactive.
+
+Use Recharts, D3 or another suitable visualization library.
+
+Avoid basic decorative charts.
+
+Every chart should answer a business question.
+
+Create:
+
+1. Campaign performance scatter plot.
+2. Budget allocation flow.
+3. Cost-per-outcome trend.
+4. Secondary metric threshold visualization.
+5. Campaign health matrix.
+6. Experiment comparison.
+7. Evidence relationship graph.
+8. Creative engagement timeline.
+9. Financial exposure visualization.
+10. Decision history timeline.
+
+Every chart must support:
+
+- Hover tooltips.
+- Click interactions.
+- Legends.
+- Axis labels.
+- Date ranges.
+- Filters.
+- Responsive resizing.
+- Accessible text alternatives.
+
+On mobile:
+
+Use simplified charts with horizontal scrolling only when necessary.
+
+When a user taps a chart element, show a contextual bottom sheet or detail drawer.
+
+Do not use misleading axes.
+
+Do not hide negative results.
+
+Do not use fake financial figures.
+
+---
+
+# 19. ANIMATION SYSTEM
+
+Use Framer Motion or Motion.
+
+Animations must feel polished and purposeful.
+
+Do not use 3D animations.
+
+Do not make the website excessively animated.
+
+Use the following:
+
+### Landing page
+
+- Smooth navigation entrance.
+- Animated logo reveal.
+- Gradient movement.
+- SVG pathway animation.
+- Scroll-triggered feature reveal.
+- Subtle hover movement.
+- Staggered text appearance.
+- Smooth section transitions.
+
+### Workspace
+
+- Sidebar collapse animation.
+- Page transition.
+- Tab transition.
+- Drawer slide-in.
+- Tooltip fade.
+- Chart updates.
+- Number transitions.
+- Filter panel movement.
+- Notification entrance.
+
+### Hover interactions
+
+When the user hovers over a feature:
+
+- Slight elevation.
+- Border highlight.
+- Subtle background change.
+- Icon movement.
+- Small directional shift.
+
+Do not use excessive scaling.
+
+### Scroll interactions
+
+Use subtle parallax only on decorative elements.
+
+Never make important content move independently of the user's reading flow.
+
+### Performance
+
+Animations must:
+- Respect reduced-motion preferences.
+- Avoid layout shifts.
+- Avoid blocking interactions.
+- Remain smooth on mobile.
+- Use GPU-friendly properties.
+
+---
+
+# 20. MOBILE WEB EXPERIENCE
+
+Mobile is a first-class experience.
+
+Do not simply convert the desktop sidebar into a hamburger menu and shrink the cards.
+
+Design a dedicated mobile layout.
+
+## Mobile landing page
+
+- Compact floating header.
+- Strong typography.
+- Carefully cropped hero visual.
+- Shorter text blocks.
+- Touch-friendly buttons.
+- Stacked feature demonstrations.
+- Lightweight animations.
+- Responsive product comparisons.
+
+## Mobile application
+
+Use a compact bottom navigation for the most important sections.
+
+Recommended primary tabs:
+
+Home.
+Campaigns.
+Decisions.
+Evidence.
+Profile.
+
+Place other tools inside a clearly structured More section.
+
+Use bottom sheets for contextual details.
+
+Use full-screen views for complex simulations.
+
+Use touch-friendly interactive charts.
+
+Avoid tiny tooltips that require hovering.
+
+Make buttons at least approximately 44px high.
+
+Keep important actions within comfortable thumb reach.
+
+Use sticky action areas where useful.
+
+Mobile users should be able to:
+
+- Review a recommendation.
+- Inspect supporting evidence.
+- Approve or reject an investment.
+- View a budget conflict.
+- Review a campaign alert.
+- Open a decision history record.
+
+Do not attempt to display the complete desktop analytics workspace on a narrow screen.
+
+---
+
+# 21. MICRO-INTERACTIONS
+
+Design polished micro-interactions.
+
+Examples:
+
+When approving an allocation:
+Show a restrained confirmation animation.
+
+When evidence is verified:
+Show a small verification indicator transition.
+
+When a budget changes:
+Animate the allocation visualization.
+
+When a constraint fails:
+Highlight the relevant rule and explain the issue.
+
+When a user saves a scenario:
+Show a small saved-state confirmation.
+
+When filters change:
+Update the results smoothly.
+
+When a notification arrives:
+Use a subtle entrance.
+
+Avoid celebratory confetti for ordinary business actions.
+
+---
+
+# 22. IMAGERY AND VISUAL ASSETS
+
+Use realistic imagery only where it contributes to the product.
+
+For the landing page, suitable visual themes include:
+
+- Professional marketing strategy environments.
+- Creative production studios.
+- Real advertising production imagery.
+- Editorial campaign photography.
+- Carefully selected abstract data textures.
+
+Do not use:
+- Random office team photographs.
+- Generic smiling business people.
+- Random robots.
+- Generic AI brain images.
+- Unrelated technology backgrounds.
+
+Prefer original SVG compositions, CSS graphics and carefully selected licensed imagery.
+
+Do not use images that misrepresent actual product functionality.
+
+Use real campaign previews only when supplied by the organization.
+
+---
+
+# 23. RESPONSIVE DESIGN BREAKPOINTS
+
+Implement responsive layouts for:
+
+Small mobile:
+320–375px.
+
+Standard mobile:
+376–430px.
+
+Large mobile:
+431–767px.
+
+Tablet:
+768–1023px.
+
+Laptop:
+1024–1439px.
+
+Large desktop:
+1440px and above.
+
+Check every major page at multiple widths.
+
+Prevent:
+- Horizontal overflow.
+- Text clipping.
+- Overlapping controls.
+- Unreadable charts.
+- Broken navigation.
+- Oversized cards.
+
+---
+
+# 24. ACCESSIBILITY AND USABILITY
+
+Implement:
+
+- Keyboard navigation.
+- Visible focus states.
+- Semantic HTML.
+- Accessible form labels.
+- Sufficient contrast.
+- Screen-reader-friendly chart summaries.
+- Reduced-motion support.
+- Clear validation messages.
+- Accessible modal behaviour.
+
+Do not rely only on colour to communicate status.
+
+Use labels and icons together.
+
+---
+
+# 25. TECHNICAL IMPLEMENTATION
+
+Use:
+
+React.
+TypeScript.
+Tailwind CSS.
+Framer Motion or Motion.
+Lucide icons.
+Recharts or D3.
+Reusable design components.
+
+Use a modular component structure.
+
+Suggested components:
+
+BrandLogo.
+NavigationBar.
+Sidebar.
+WorkspaceHeader.
+CampaignCard.
+DecisionPanel.
+EvidenceDrawer.
+BudgetMap.
+InteractiveChart.
+MetricTooltip.
+ApprovalModal.
+SimulationPanel.
+Timeline.
+CreativeViewer.
+MobileBottomNavigation.
+NotificationCenter.
+
+Use design tokens for colours, typography, spacing, radii and shadows.
+
+Keep components reusable.
+
+Do not duplicate styles.
+
+Separate presentation components from business logic.
+
+Connect to the real backend through API services.
+
+Never expose API keys in frontend code.
+
+---
+
+# 26. DATA AND EMPTY STATES
+
+Never make fake campaign data appear real.
+
+If the backend is not connected:
+
+Show a clearly labelled sandbox workspace.
+
+If the organization has no campaigns:
+
+Show an onboarding experience.
+
+If evidence is unavailable:
+
+Show an explicit unavailable state.
+
+If an integration is disconnected:
+
+Show its actual connection status.
+
+All sample figures must be labelled illustrative.
+
+Do not hardcode dashboard statistics as if they were live data.
+
+---
+
+# 27. FINAL QUALITY REQUIREMENTS
+
+The final application must satisfy these design requirements:
+
+1. Distinctive original logo.
+2. Premium landing page.
+3. Professionally designed login and registration.
+4. Four role-specific experiences.
+5. Section-specific colour identities.
+6. Sophisticated typography.
+7. Original visual compositions.
+8. Realistic interactive campaign visualizations.
+9. Functional charts and tooltips.
+10. Purposeful animations.
+11. Fully responsive desktop experience.
+12. Fully responsive mobile-web experience.
+13. Mobile-specific navigation.
+14. Interactive decision workspaces.
+15. Meaningful empty and error states.
+16. Consistent design tokens.
+17. Accessible interactions.
+18. Smooth page transitions.
+19. No generic dashboard templates.
+20. No decorative buttons without functionality.
+
+The product must look like a professionally designed SaaS application that has been developed by an experienced product design team.
+
+The visual quality must be exceptional, but clarity and usability must always come before decoration.
+
+---
+
+# FINAL INSTRUCTION
+
+Before coding, establish the complete design system.
+
+Then create the landing page, authentication experience and main application shell.
+
+After that, implement the feature workspaces using the established visual language.
+
+Do not generate a basic dashboard first and apply gradients to it afterward.
+
+Design each workspace around the actual task the user is performing.
+
+The final result should feel like one coherent premium product with different visual environments for different kinds of work.
+
+MarketMind AI must be recognizable, distinctive, practical, trustworthy and genuinely enjoyable to use.
