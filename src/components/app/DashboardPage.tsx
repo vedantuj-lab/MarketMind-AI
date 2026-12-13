@@ -120,7 +120,7 @@ export const DashboardPage: React.FC = () => {
     return order.map((ch, idx) => {
       const spend = map.get(ch) || 0;
       const pct = Number(((spend / total) * 100).toFixed(1));
-      const colors = ['#356C5B', '#667D9B', '#9589AC', '#C5A978', '#B77D61'];
+      const colors = ['#558A78', '#667D9B', '#9589AC', '#D9BD91', '#C68E72'];
       return { channel: ch, spend, pct, color: colors[idx] };
     });
   }, [campaigns, periodFactor]);
@@ -170,15 +170,15 @@ export const DashboardPage: React.FC = () => {
     {
       key: 'id',
       header: 'Decision ID',
-      render: (d) => <span className="font-mono font-semibold text-[#20272B]">{d.id}</span>,
+      render: (d) => <span className="font-mono font-semibold text-[#D9BD91]">{d.id}</span>,
     },
     {
       key: 'campaign',
       header: 'Campaign',
       render: (d) => (
         <div>
-          <p className="font-medium text-[#20272B]">{d.campaignName}</p>
-          <p className="text-[11px] text-[#747C7D]">
+          <p className="font-medium text-white">{d.campaignName}</p>
+          <p className="text-[11px] text-[#89918F]">
             {d.clientName} · {d.date}
           </p>
         </div>
@@ -189,7 +189,7 @@ export const DashboardPage: React.FC = () => {
       header: 'Recommended Investment',
       align: 'right',
       render: (d) => (
-        <span className="font-mono font-semibold tabular-nums">{formatUsd(d.recommendedAllocation)}</span>
+        <span className="font-mono font-semibold tabular-nums text-white">{formatUsd(d.recommendedAllocation)}</span>
       ),
     },
     {
@@ -223,7 +223,7 @@ export const DashboardPage: React.FC = () => {
             e.stopPropagation();
             setDrawerDecision(d);
           }}
-          className="text-xs font-semibold text-[#356C5B] hover:underline cursor-pointer"
+          className="text-xs font-semibold text-[#D9BD91] hover:underline cursor-pointer"
         >
           Inspect
         </button>
@@ -232,37 +232,37 @@ export const DashboardPage: React.FC = () => {
   ];
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 text-[#F6F3ED]">
       {/* Editorial Header */}
       <PageHeader
-        eyebrow="Overview · Northstar Sample Portfolio"
+        eyebrow="Dashboard · Executive Intelligence Workspace"
         title="Decision Intelligence Overview"
         subtitle="Your marketing portfolio, investment exposure and measurement confidence — in one place."
-        accentColor="#356C5B"
+        accentColor="#D9BD91"
         actions={
           <>
             <select
               aria-label="Dashboard reporting period"
               value={state.reportingPeriod}
               onChange={(e) => setReportingPeriod(e.target.value as typeof state.reportingPeriod)}
-              className="px-3 py-2 rounded-lg border border-[#E2E1DA] bg-white font-mono text-xs text-[#20272B] cursor-pointer min-h-[38px]"
+              className="px-3 py-2 rounded-lg border border-white/15 bg-white/10 font-mono text-xs text-white cursor-pointer min-h-[38px]"
             >
-              <option value="Oct 1–31, 2026">Oct 1–31, 2026</option>
-              <option value="Sep 1–30, 2026">Sep 1–30, 2026</option>
-              <option value="Q3 2026">Q3 2026</option>
+              <option value="Oct 1–31, 2026" className="text-[#20272B]">Oct 1–31, 2026</option>
+              <option value="Sep 1–30, 2026" className="text-[#20272B]">Sep 1–30, 2026</option>
+              <option value="Q3 2026" className="text-[#20272B]">Q3 2026</option>
             </select>
             <button
               type="button"
               onClick={handleExportReport}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#E2E1DA] bg-white text-xs font-semibold text-[#20272B] hover:bg-[#F4F3EF] cursor-pointer min-h-[38px]"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-white/15 bg-white/5 text-xs font-semibold text-white hover:bg-white/12 cursor-pointer min-h-[38px]"
             >
-              <Download className="w-3.5 h-3.5 text-[#747C7D]" />
+              <Download className="w-3.5 h-3.5 text-[#89918F]" />
               <span>Export Report</span>
             </button>
             <button
               type="button"
               onClick={() => navigate('/app/decisions')}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#20272B] text-white text-xs font-semibold hover:bg-[#356C5B] cursor-pointer min-h-[38px]"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#205B49] text-white text-xs font-semibold hover:bg-[#356C5B] cursor-pointer min-h-[38px]"
             >
               <span>View Decisions</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -271,7 +271,7 @@ export const DashboardPage: React.FC = () => {
         }
       />
 
-      {/* 6 Compact Executive KPIs */}
+      {/* 6 Compact Executive KPIs with Tinted Dark Panels */}
       <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-3.5">
         <MetricCard
           label="Total Marketing Spend"
@@ -281,7 +281,9 @@ export const DashboardPage: React.FC = () => {
           statusLabel="TRACKING"
           statusTone="ok"
           sparkline={[310, 325, 318, 340, 355, 368, 382]}
-          strokeColor="#356C5B"
+          strokeColor="#558A78"
+          cardBg="bg-[#183B35]"
+          borderColor="border-[#558A78]/35"
           onClick={() => navigate('/app/budget')}
         />
         <MetricCard
@@ -292,7 +294,9 @@ export const DashboardPage: React.FC = () => {
           statusLabel="PORTFOLIO"
           statusTone="neutral"
           sparkline={[20, 21, 21, 22, 23, 24, kpis.activeCount]}
-          strokeColor="#667D9B"
+          strokeColor="#89918F"
+          cardBg="bg-[#20262B]"
+          borderColor="border-white/12"
           onClick={() => navigate('/app/campaigns')}
         />
         <MetricCard
@@ -303,7 +307,9 @@ export const DashboardPage: React.FC = () => {
           statusLabel="VERIFIED"
           statusTone="ok"
           sparkline={[62, 64, 65, 67, 68, 70, kpis.verifiedPct]}
-          strokeColor="#356C5B"
+          strokeColor="#558A78"
+          cardBg="bg-[#205B49]/80"
+          borderColor="border-[#558A78]/40"
           onClick={() => navigate('/app/evidence')}
         />
         <MetricCard
@@ -314,7 +320,9 @@ export const DashboardPage: React.FC = () => {
           statusLabel={kpis.pendingCount > 0 ? 'IN QUEUE' : 'CLEARED'}
           statusTone={kpis.pendingCount > 0 ? 'warn' : 'ok'}
           sparkline={[14, 13, 12, 11, 10, 9, Math.max(1, kpis.pendingCount)]}
-          strokeColor="#C5A978"
+          strokeColor="#D9BD91"
+          cardBg="bg-[#967052]/30"
+          borderColor="border-[#D9BD91]/35"
           onClick={() => navigate('/app/budget')}
         />
         <MetricCard
@@ -326,6 +334,8 @@ export const DashboardPage: React.FC = () => {
           statusTone="ok"
           sparkline={[74, 76, 77, 79, 80, 81, kpis.avgEvidence]}
           strokeColor="#9589AC"
+          cardBg="bg-[#20262B]"
+          borderColor="border-white/12"
           onClick={() => navigate('/app/evidence')}
         />
         <MetricCard
@@ -337,6 +347,8 @@ export const DashboardPage: React.FC = () => {
           statusTone={openIssues.length > 0 ? 'risk' : 'ok'}
           sparkline={[12, 11, 11, 10, 9, 9, Math.max(1, openIssues.length)]}
           strokeColor="#C47D65"
+          cardBg="bg-[#C47D65]/20"
+          borderColor="border-[#C47D65]/40"
           onClick={() => navigate('/app/measurement-debt')}
         />
       </section>
@@ -346,11 +358,13 @@ export const DashboardPage: React.FC = () => {
         {/* LEFT (8 cols): Portfolio Performance */}
         <ChartPanel
           className="xl:col-span-8"
+          cardBg="bg-[#20262B]"
+          borderColor="border-white/12"
           title="Portfolio Performance"
           subtitle="Marketing spend, attributed revenue, and conversion pace across selected scope"
           controls={
             <div className="flex flex-wrap items-center gap-2">
-              <div className="inline-flex rounded-lg bg-[#F4F3EF] p-1 border border-[#E2E1DA]">
+              <div className="inline-flex rounded-lg bg-white/5 p-1 border border-white/10">
                 {[
                   { id: 'spend_revenue', label: 'Spend & Revenue' },
                   { id: 'conversions', label: 'Conversions' },
@@ -361,7 +375,7 @@ export const DashboardPage: React.FC = () => {
                     type="button"
                     onClick={() => setMetricView(tab.id as typeof metricView)}
                     className={`px-2.5 py-1 rounded text-xs font-medium cursor-pointer transition-colors ${
-                      metricView === tab.id ? 'bg-white text-[#20272B] shadow-xs' : 'text-[#747C7D] hover:text-[#20272B]'
+                      metricView === tab.id ? 'bg-[#558A78] text-white shadow-xs' : 'text-[#89918F] hover:text-white'
                     }`}
                   >
                     {tab.label}
@@ -372,11 +386,11 @@ export const DashboardPage: React.FC = () => {
                 aria-label="Chart date range window"
                 value={dateWindow}
                 onChange={(e) => setDateWindow(e.target.value as typeof dateWindow)}
-                className="px-2.5 py-1.5 rounded-lg border border-[#E2E1DA] bg-white text-xs font-mono text-[#20272B] cursor-pointer"
+                className="px-2.5 py-1.5 rounded-lg border border-white/12 bg-white/5 text-xs font-mono text-white cursor-pointer"
               >
-                <option value="all">Full Period (10 pts)</option>
-                <option value="last7">Last 7 Checkpoints</option>
-                <option value="last5">Last 5 Checkpoints</option>
+                <option value="all" className="text-[#20272B]">Full Period (10 pts)</option>
+                <option value="last7" className="text-[#20272B]">Last 7 Checkpoints</option>
+                <option value="last5" className="text-[#20272B]">Last 5 Checkpoints</option>
               </select>
             </div>
           }
@@ -385,47 +399,47 @@ export const DashboardPage: React.FC = () => {
             <ResponsiveContainer width="100%" height="100%">
               {metricView === 'spend_revenue' ? (
                 <AreaChart data={portfolioSeries} margin={{ top: 8, right: 12, left: 0, bottom: 0 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#E2E1DA" vertical={false} />
-                  <XAxis dataKey="date" tick={{ fontSize: 11, fill: '#747C7D' }} axisLine={false} tickLine={false} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#ffffff15" vertical={false} />
+                  <XAxis dataKey="date" tick={{ fontSize: 11, fill: '#89918F' }} axisLine={false} tickLine={false} />
                   <YAxis
-                    tick={{ fontSize: 11, fill: '#747C7D' }}
+                    tick={{ fontSize: 11, fill: '#89918F' }}
                     axisLine={false}
                     tickLine={false}
                     tickFormatter={(v) => `$${Math.round(v / 1000)}k`}
                   />
                   <Tooltip
-                    contentStyle={{ backgroundColor: '#FFFFFF', border: '1px solid #E2E1DA', borderRadius: 8, fontSize: 12 }}
+                    contentStyle={{ backgroundColor: '#20262B', border: '1px solid rgba(255,255,255,0.15)', borderRadius: 8, fontSize: 12, color: '#F6F3ED' }}
                     formatter={(val, name) => [formatUsd(Number(val ?? 0)), name === 'revenue' ? 'Revenue' : 'Marketing Spend']}
                   />
-                  <Area type="monotone" dataKey="revenue" stroke="#356C5B" fill="#356C5B" fillOpacity={0.12} strokeWidth={2} />
-                  <Area type="monotone" dataKey="spend" stroke="#667D9B" fill="#667D9B" fillOpacity={0.12} strokeWidth={2} />
+                  <Area type="monotone" dataKey="revenue" stroke="#558A78" fill="#558A78" fillOpacity={0.25} strokeWidth={2} />
+                  <Area type="monotone" dataKey="spend" stroke="#D9BD91" fill="#D9BD91" fillOpacity={0.15} strokeWidth={2} />
                 </AreaChart>
               ) : metricView === 'conversions' ? (
                 <AreaChart data={portfolioSeries} margin={{ top: 8, right: 12, left: 0, bottom: 0 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#E2E1DA" vertical={false} />
-                  <XAxis dataKey="date" tick={{ fontSize: 11, fill: '#747C7D' }} axisLine={false} tickLine={false} />
-                  <YAxis tick={{ fontSize: 11, fill: '#747C7D' }} axisLine={false} tickLine={false} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#ffffff15" vertical={false} />
+                  <XAxis dataKey="date" tick={{ fontSize: 11, fill: '#89918F' }} axisLine={false} tickLine={false} />
+                  <YAxis tick={{ fontSize: 11, fill: '#89918F' }} axisLine={false} tickLine={false} />
                   <Tooltip
-                    contentStyle={{ backgroundColor: '#FFFFFF', border: '1px solid #E2E1DA', borderRadius: 8, fontSize: 12 }}
+                    contentStyle={{ backgroundColor: '#20262B', border: '1px solid rgba(255,255,255,0.15)', borderRadius: 8, fontSize: 12, color: '#F6F3ED' }}
                     formatter={(val) => [`${Number(val ?? 0).toLocaleString()} conv`, 'Conversions']}
                   />
-                  <Area type="monotone" dataKey="conversions" stroke="#9589AC" fill="#9589AC" fillOpacity={0.18} strokeWidth={2.2} />
+                  <Area type="monotone" dataKey="conversions" stroke="#9589AC" fill="#9589AC" fillOpacity={0.25} strokeWidth={2.2} />
                 </AreaChart>
               ) : (
                 <ComposedChart data={portfolioSeries} margin={{ top: 8, right: 12, left: 0, bottom: 0 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#E2E1DA" vertical={false} />
-                  <XAxis dataKey="date" tick={{ fontSize: 11, fill: '#747C7D' }} axisLine={false} tickLine={false} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#ffffff15" vertical={false} />
+                  <XAxis dataKey="date" tick={{ fontSize: 11, fill: '#89918F' }} axisLine={false} tickLine={false} />
                   <YAxis
                     yAxisId="left"
-                    tick={{ fontSize: 11, fill: '#747C7D' }}
+                    tick={{ fontSize: 11, fill: '#89918F' }}
                     axisLine={false}
                     tickLine={false}
                     tickFormatter={(v) => `$${Math.round(v / 1000)}k`}
                   />
-                  <YAxis yAxisId="right" orientation="right" tick={{ fontSize: 11, fill: '#747C7D' }} axisLine={false} tickLine={false} />
-                  <Tooltip contentStyle={{ backgroundColor: '#FFFFFF', border: '1px solid #E2E1DA', borderRadius: 8, fontSize: 12 }} />
-                  <Area yAxisId="left" type="monotone" dataKey="spend" stroke="#667D9B" fill="#667D9B" fillOpacity={0.14} strokeWidth={2} name="Marketing Spend" />
-                  <Line yAxisId="right" type="monotone" dataKey="conversions" stroke="#B77D61" strokeWidth={2.2} dot={{ r: 2.5 }} name="Conversions" />
+                  <YAxis yAxisId="right" orientation="right" tick={{ fontSize: 11, fill: '#89918F' }} axisLine={false} tickLine={false} />
+                  <Tooltip contentStyle={{ backgroundColor: '#20262B', border: '1px solid rgba(255,255,255,0.15)', borderRadius: 8, fontSize: 12, color: '#F6F3ED' }} />
+                  <Area yAxisId="left" type="monotone" dataKey="spend" stroke="#558A78" fill="#558A78" fillOpacity={0.2} strokeWidth={2} name="Marketing Spend" />
+                  <Line yAxisId="right" type="monotone" dataKey="conversions" stroke="#D9BD91" strokeWidth={2.2} dot={{ r: 2.5 }} name="Conversions" />
                 </ComposedChart>
               )}
             </ResponsiveContainer>
@@ -435,13 +449,15 @@ export const DashboardPage: React.FC = () => {
         {/* RIGHT (4 cols): Channel Allocation */}
         <ChartPanel
           className="xl:col-span-4"
+          cardBg="bg-[#20262B]"
+          borderColor="border-white/12"
           title="Channel Allocation"
           subtitle="Spend & portfolio share by ad platform"
           controls={
             <button
               type="button"
               onClick={() => navigate('/app/budget')}
-              className="text-xs font-semibold text-[#356C5B] hover:underline cursor-pointer"
+              className="text-xs font-semibold text-[#D9BD91] hover:underline cursor-pointer"
             >
               Rebalance
             </button>
@@ -451,13 +467,13 @@ export const DashboardPage: React.FC = () => {
             {channelAllocation.map((ch) => (
               <div key={ch.channel} className="space-y-1.5">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-medium text-[#20272B]">{ch.channel}</span>
+                  <span className="font-medium text-white">{ch.channel}</span>
                   <div className="font-mono tabular-nums text-right">
-                    <span className="font-semibold text-[#20272B]">{formatUsd(ch.spend)}</span>
-                    <span className="text-[#747C7D] ml-2">{ch.pct}%</span>
+                    <span className="font-semibold text-[#D9BD91]">{formatUsd(ch.spend)}</span>
+                    <span className="text-[#89918F] ml-2">{ch.pct}%</span>
                   </div>
                 </div>
-                <div className="h-2 rounded-full bg-[#F4F3EF] overflow-hidden">
+                <div className="h-2 rounded-full bg-white/10 overflow-hidden">
                   <div
                     className="h-full rounded-full transition-all duration-300"
                     style={{ width: `${Math.max(4, ch.pct)}%`, backgroundColor: ch.color }}
@@ -466,12 +482,12 @@ export const DashboardPage: React.FC = () => {
               </div>
             ))}
           </div>
-          <div className="pt-4 mt-2 border-t border-[#E2E1DA] flex items-center justify-between text-xs text-[#747C7D]">
+          <div className="pt-4 mt-2 border-t border-white/10 flex items-center justify-between text-xs text-[#89918F]">
             <span>Sample distribution across 5 channels</span>
             <button
               type="button"
               onClick={() => navigate('/app/budget-conflicts')}
-              className="font-medium text-[#B77D61] hover:underline cursor-pointer"
+              className="font-medium text-[#C68E72] hover:underline cursor-pointer"
             >
               View Conflicts
             </button>
@@ -483,31 +499,33 @@ export const DashboardPage: React.FC = () => {
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-5">
         <ChartPanel
           className="lg:col-span-7"
+          cardBg="bg-[#20262B]"
+          borderColor="border-white/12"
           title="Campaign Performance Ranking"
           subtitle="Top active campaigns ordered by attributed ROAS"
           controls={
             <button
               type="button"
               onClick={() => navigate('/app/campaigns')}
-              className="text-xs font-semibold text-[#667D9B] hover:underline cursor-pointer"
+              className="text-xs font-semibold text-[#D9BD91] hover:underline cursor-pointer"
             >
               All {campaigns.length} Campaigns
             </button>
           }
         >
-          <div className="divide-y divide-[#E2E1DA]">
+          <div className="divide-y divide-white/10">
             {topRanked.map((c, idx) => (
               <button
                 key={c.id}
                 type="button"
                 onClick={() => navigate(`/app/campaigns/${c.id}`)}
-                className="w-full py-2.5 px-2 -mx-2 rounded-lg flex items-center justify-between gap-3 text-left hover:bg-[#F4F3EF]/70 transition-colors cursor-pointer"
+                className="w-full py-2.5 px-2 -mx-2 rounded-lg flex items-center justify-between gap-3 text-left hover:bg-white/5 transition-colors cursor-pointer"
               >
                 <div className="min-w-0 flex items-center gap-3">
-                  <span className="font-mono text-xs text-[#747C7D] w-5 tabular-nums">0{idx + 1}</span>
+                  <span className="font-mono text-xs text-[#89918F] w-5 tabular-nums">0{idx + 1}</span>
                   <div className="min-w-0">
-                    <p className="text-xs font-semibold text-[#20272B] truncate">{c.name}</p>
-                    <p className="text-[11px] text-[#747C7D] truncate">
+                    <p className="text-xs font-semibold text-white truncate">{c.name}</p>
+                    <p className="text-[11px] text-[#89918F] truncate">
                       {c.clientName} · {c.channel}
                     </p>
                   </div>
@@ -515,8 +533,8 @@ export const DashboardPage: React.FC = () => {
                 <div className="flex items-center gap-4 shrink-0">
                   <StatusBadge status={c.recommendation} />
                   <div className="text-right font-mono tabular-nums">
-                    <p className="text-xs font-semibold text-[#356C5B]">{c.roas?.toFixed(2)}x</p>
-                    <p className="text-[11px] text-[#747C7D]">{formatUsd(c.spend)}</p>
+                    <p className="text-xs font-semibold text-[#558A78]">{c.roas?.toFixed(2)}x</p>
+                    <p className="text-[11px] text-[#89918F]">{formatUsd(c.spend)}</p>
                   </div>
                 </div>
               </button>
@@ -526,6 +544,8 @@ export const DashboardPage: React.FC = () => {
 
         <ChartPanel
           className="lg:col-span-5"
+          cardBg="bg-[#20262B]"
+          borderColor="border-white/12"
           title="Investment Risk Overview"
           subtitle="Unverified spend exposure and constraint failures"
           controls={
@@ -539,30 +559,30 @@ export const DashboardPage: React.FC = () => {
           }
         >
           <div className="space-y-3">
-            <div className="rounded-lg bg-[#F4F3EF] border border-[#E2E1DA] p-3.5 flex items-center justify-between">
+            <div className="rounded-lg bg-[#C47D65]/15 border border-[#C47D65]/35 p-3.5 flex items-center justify-between">
               <div className="flex items-center gap-2.5">
                 <ShieldAlert className="w-4 h-4 text-[#C47D65]" />
                 <div>
-                  <p className="text-xs font-semibold text-[#20272B]">Active Unverified Spend Exposure</p>
-                  <p className="text-[11px] text-[#747C7D]">{openIssues.length} open telemetry & attribution issues</p>
+                  <p className="text-xs font-semibold text-white">Active Unverified Spend Exposure</p>
+                  <p className="text-[11px] text-[#89918F]">{openIssues.length} open telemetry & attribution issues</p>
                 </div>
               </div>
-              <span className="font-mono text-sm font-semibold text-[#9C4E35] tabular-nums">
+              <span className="font-mono text-sm font-semibold text-[#E5987E] tabular-nums">
                 {formatUsd(kpis.exposure)}
               </span>
             </div>
 
-            <div className="divide-y divide-[#E2E1DA]">
+            <div className="divide-y divide-white/10">
               {constraintRisks.map((c) => (
                 <button
                   key={c.id}
                   type="button"
                   onClick={() => navigate(`/app/campaigns/${c.id}`)}
-                  className="w-full py-2.5 text-left hover:bg-[#F4F3EF]/60 px-1.5 -mx-1.5 rounded-lg flex items-center justify-between gap-2 cursor-pointer"
+                  className="w-full py-2.5 text-left hover:bg-white/5 px-1.5 -mx-1.5 rounded-lg flex items-center justify-between gap-2 cursor-pointer"
                 >
                   <div className="min-w-0">
-                    <p className="text-xs font-semibold text-[#20272B] truncate">{c.name}</p>
-                    <p className="text-[11px] text-[#747C7D] truncate">{c.rationale}</p>
+                    <p className="text-xs font-semibold text-white truncate">{c.name}</p>
+                    <p className="text-[11px] text-[#89918F] truncate">{c.rationale}</p>
                   </div>
                   <StatusBadge status={c.health} />
                 </button>
@@ -576,13 +596,13 @@ export const DashboardPage: React.FC = () => {
       <section className="space-y-3">
         <div className="flex items-center justify-between">
           <div>
-            <h3 className="text-sm font-semibold text-[#20272B]">Recent Decision Activity</h3>
-            <p className="text-xs text-[#747C7D]">Click any decision row to inspect supporting evidence and rationale</p>
+            <h3 className="text-sm font-semibold text-white">Recent Decision Activity</h3>
+            <p className="text-xs text-[#89918F]">Click any decision row to inspect supporting evidence and rationale</p>
           </div>
           <button
             type="button"
             onClick={() => navigate('/app/decisions')}
-            className="text-xs font-semibold text-[#356C5B] hover:underline cursor-pointer"
+            className="text-xs font-semibold text-[#D9BD91] hover:underline cursor-pointer"
           >
             Open Full Audit Timeline →
           </button>
@@ -593,6 +613,9 @@ export const DashboardPage: React.FC = () => {
           columns={decisionColumns}
           rowKey={(d) => d.id}
           onRowClick={(d) => setDrawerDecision(d)}
+          cardBg="bg-[#20262B]"
+          headerBg="bg-white/5"
+          borderColor="border-white/12"
         />
       </section>
 
@@ -613,7 +636,7 @@ export const DashboardPage: React.FC = () => {
                   setDrawerDecision(null);
                   navigate('/app/decisions');
                 }}
-                className="px-4 py-2 rounded-lg bg-[#20272B] text-white text-xs font-semibold hover:bg-[#356C5B] cursor-pointer"
+                className="px-4 py-2 rounded-lg bg-[#356C5B] text-white text-xs font-semibold hover:bg-[#558A78] cursor-pointer"
               >
                 Replay in Decision History
               </button>
@@ -622,24 +645,24 @@ export const DashboardPage: React.FC = () => {
         }
       >
         {drawerDecision && (
-          <div className="space-y-4 text-xs">
+          <div className="space-y-4 text-xs text-[#F6F3ED]">
             <div className="grid grid-cols-2 gap-3">
-              <div className="p-3.5 rounded-lg bg-[#F4F3EF] border border-[#E2E1DA]">
-                <span className="font-mono text-[10px] text-[#747C7D] block">RECOMMENDED</span>
-                <span className="font-mono text-lg font-semibold text-[#20272B] tabular-nums">
+              <div className="p-3.5 rounded-lg bg-white/5 border border-white/10">
+                <span className="font-mono text-[10px] text-[#89918F] block">RECOMMENDED</span>
+                <span className="font-mono text-lg font-semibold text-white tabular-nums">
                   {formatUsd(drawerDecision.recommendedAllocation)}
                 </span>
               </div>
-              <div className="p-3.5 rounded-lg bg-[#F4F3EF] border border-[#E2E1DA]">
-                <span className="font-mono text-[10px] text-[#747C7D] block">APPROVED</span>
-                <span className="font-mono text-lg font-semibold text-[#356C5B] tabular-nums">
+              <div className="p-3.5 rounded-lg bg-white/5 border border-white/10">
+                <span className="font-mono text-[10px] text-[#89918F] block">APPROVED</span>
+                <span className="font-mono text-lg font-semibold text-[#558A78] tabular-nums">
                   {formatUsd(drawerDecision.approvedAllocation)}
                 </span>
               </div>
             </div>
 
-            <div className="p-4 rounded-lg border border-[#E2E1DA] space-y-1.5">
-              <p className="font-mono text-[10px] uppercase text-[#747C7D]">Snapshot Inputs</p>
+            <div className="p-4 rounded-lg border border-white/10 space-y-1.5 bg-white/5">
+              <p className="font-mono text-[10px] uppercase text-[#D9BD91]">Snapshot Inputs</p>
               <p>
                 Primary CPA: <strong>{drawerDecision.snapshotInputs.cpa ? `$${drawerDecision.snapshotInputs.cpa}` : '—'}</strong> (Target ${drawerDecision.snapshotInputs.cpaTarget})
               </p>
@@ -649,13 +672,13 @@ export const DashboardPage: React.FC = () => {
               <p>Evidence Status: <StatusBadge status={drawerDecision.snapshotInputs.evidenceStatus} /></p>
             </div>
 
-            <div className="p-4 rounded-lg border border-[#E2E1DA] space-y-1.5">
-              <p className="font-mono text-[10px] uppercase text-[#747C7D]">Decision Rationale</p>
-              <p className="leading-relaxed text-[#20272B]">{drawerDecision.ruleSummary}</p>
+            <div className="p-4 rounded-lg border border-white/10 space-y-1.5 bg-white/5">
+              <p className="font-mono text-[10px] uppercase text-[#D9BD91]">Decision Rationale</p>
+              <p className="leading-relaxed text-[#F6F3ED]">{drawerDecision.ruleSummary}</p>
             </div>
 
-            <div className="p-4 rounded-lg border border-[#E2E1DA] space-y-1.5">
-              <p className="font-mono text-[10px] uppercase text-[#747C7D]">Evidence References</p>
+            <div className="p-4 rounded-lg border border-white/10 space-y-1.5 bg-white/5">
+              <p className="font-mono text-[10px] uppercase text-[#D9BD91]">Evidence References</p>
               <p className="font-mono">{drawerDecision.evidenceRefs.join(', ') || 'No linked evidence IDs'}</p>
             </div>
           </div>

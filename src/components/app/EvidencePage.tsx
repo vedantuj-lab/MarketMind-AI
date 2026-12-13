@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { ArrowRight, Search } from 'lucide-react';
+import { ArrowRight, CheckCircle2, FileSearch, GitBranch, Layers, Scale, Search } from 'lucide-react';
 import { useDemoStore } from '../../store/demoStore';
 import { useRouter } from '../../lib/router';
 import { DemoEvidence, EvidenceVerificationStatus } from '../../data/demoDataset';
@@ -13,6 +13,7 @@ export const EvidencePage: React.FC = () => {
   const [statusFilter, setStatusFilter] = useState<'all' | EvidenceVerificationStatus>('all');
   const [selected, setSelected] = useState<DemoEvidence | null>(state.evidence[0] || null);
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [activeGraphNode, setActiveGraphNode] = useState<'campaign' | 'metric' | 'report' | 'snapshot' | 'decision'>('snapshot');
 
   const visibleEvidence = useMemo(() => {
     const scoped =
@@ -47,7 +48,7 @@ export const EvidencePage: React.FC = () => {
       <PageHeader
         eyebrow="Evidence Center · Parchment, Olive & Brass"
         title={`Evidence Center (${visibleEvidence.length})`}
-        subtitle="Trace Campaign → Metric → Evidence → Decision lineage, denominators, and reporting freshness SLAs."
+        subtitle="Interactive Lineage Graph: Campaign → Metric → Report → Evidence → Decision."
         accentColor="#5C6947"
         actions={
           <div className="flex flex-wrap gap-1.5 bg-white border border-[#E2E1DA] p-1 rounded-lg font-mono text-xs">
@@ -67,57 +68,93 @@ export const EvidencePage: React.FC = () => {
         }
       />
 
-      {/* Lineage Chain Strip */}
+      {/* Interactive 5-Node Lineage Graph Strip */}
       {activeRecord && (
-        <div className="rounded-xl bg-white border border-[#E2E1DA] p-5 space-y-3">
-          <div className="flex items-center justify-between gap-2">
-            <p className="font-mono text-[11px] uppercase tracking-wider text-[#9D8147] font-semibold">
-              Lineage Chain · {activeRecord.id}
-            </p>
+        <div className="rounded-xl bg-white border border-[#E2E1DA] p-5 space-y-4">
+          <div className="flex items-center justify-between gap-2 border-b border-[#E2E1DA] pb-3">
+            <div className="flex items-center gap-2">
+              <GitBranch className="w-4 h-4 text-[#5C6947]" />
+              <p className="font-mono text-[11px] uppercase tracking-wider text-[#9D8147] font-semibold">
+                Interactive Lineage Graph · {activeRecord.id}
+              </p>
+            </div>
             <button
               type="button"
               onClick={() => setDrawerOpen(true)}
               className="text-xs font-semibold text-[#5C6947] hover:underline cursor-pointer"
             >
-              Open Detail Drawer
+              Open Record Drawer
             </button>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-3 text-xs">
-            <button
-              type="button"
-              onClick={() => navigate(`/app/campaigns/${activeRecord.campaignId}`)}
-              className="text-left p-3.5 rounded-lg bg-[#F5F2EA] border border-[#E2E1DA] hover:border-[#5C6947]/50 cursor-pointer"
-            >
-              <span className="font-mono text-[10px] uppercase text-[#5C6947]">1. Campaign</span>
-              <p className="font-semibold mt-1">{activeRecord.campaignName}</p>
-              <p className="font-mono text-[10px] text-[#747C7D] mt-0.5">{activeRecord.campaignId}</p>
-            </button>
-            <div className="p-3.5 rounded-lg bg-[#F5F2EA] border border-[#E2E1DA]">
-              <span className="font-mono text-[10px] uppercase text-[#5C6947]">2. Metric Definition</span>
-              <p className="font-semibold mt-1">{activeRecord.metricName}</p>
-              <p className="text-[11px] text-[#747C7D] mt-0.5 line-clamp-2">{activeRecord.definition}</p>
+
+          <div className="grid grid-cols-1 sm:grid-cols-5 gap-2.5 text-xs">
+            {[
+              { key: 'campaign', label: '1. Campaign', val: activeRecord.campaignName, sub: activeRecord.campaignId },
+              { key: 'metric', label: '2. Metric Definition', val: activeRecord.metricName, sub: '7-Day Settlement SLA' },
+              { key: 'report', label: '3. Report Source', val: activeRecord.reportingSource, sub: activeRecord.reportingPeriod },
+              { key: 'snapshot', label: '4. Evidence Snapshot', val: `${activeRecord.freshnessHours}h Freshness`, sub: activeRecord.status.toUpperCase() },
+              { key: 'decision', label: '5. Linked Decision', val: linkedDecision ? `${linkedDecision.id}` : 'Awaiting Approval', sub: linkedDecision ? linkedDecision.status.toUpperCase() : 'Pending' },
+            ].map((node) => {
+              const active = activeGraphNode === node.key;
+              return (
+                <button
+                  key={node.key}
+                  type="button"
+                  onClick={() => setActiveGraphNode(node.key as typeof activeGraphNode)}
+                  className={`text-left p-3.5 rounded-xl border transition-all cursor-pointer ${
+                    active
+                      ? 'bg-[#5C6947] text-white border-[#5C6947] shadow-md ring-2 ring-[#9D8147]/40'
+                      : 'bg-[#F5F2EA] text-[#20272B] border-[#E2E1DA] hover:border-[#5C6947]/50'
+                  }`}
+                >
+                  <span className={`font-mono text-[10px] uppercase font-semibold block ${active ? 'text-[#DCC59B]' : 'text-[#5C6947]'}`}>
+                    {node.label}
+                  </span>
+                  <p className="font-semibold mt-1 truncate">{node.val}</p>
+                  <p className={`font-mono text-[10px] mt-0.5 truncate ${active ? 'text-white/80' : 'text-[#747C7D]'}`}>
+                    {node.sub}
+                  </p>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Connected Node Details Inspector */}
+          <div className="rounded-lg bg-[#F5F2EA] border border-[#E2E1DA] p-4 text-xs space-y-1.5">
+            <div className="flex items-center justify-between font-mono text-[11px] text-[#5C6947]">
+              <span className="font-semibold uppercase">Node Focus: {activeGraphNode.toUpperCase()}</span>
+              <span>{activeRecord.id}</span>
             </div>
-            <div className="p-3.5 rounded-lg bg-[#F5F2EA] border border-[#E2E1DA]">
-              <span className="font-mono text-[10px] uppercase text-[#5C6947]">3. Evidence Snapshot</span>
-              <p className="font-semibold mt-1">{activeRecord.reportingSource}</p>
-              <p className="font-mono text-[10px] text-[#9D8147] mt-0.5">
-                {activeRecord.status.toUpperCase()} · {activeRecord.freshnessHours}h freshness
+            {activeGraphNode === 'campaign' && (
+              <p className="text-[#20272B] leading-relaxed">
+                Bound Campaign: <strong>{activeRecord.campaignName}</strong> ({activeRecord.campaignId}). Objective:{' '}
+                {linkedCampaign?.objective}. Active Placement: {linkedCampaign?.placement}.
               </p>
-            </div>
-            <button
-              type="button"
-              onClick={() => navigate('/app/decisions')}
-              className="text-left p-3.5 rounded-lg bg-[#202A2D] text-white hover:bg-[#5C6947] cursor-pointer"
-            >
-              <span className="font-mono text-[10px] uppercase text-[#C5A978]">4. Linked Decision</span>
-              <p className="font-semibold mt-1">
-                {linkedDecision ? `${linkedDecision.id} (${linkedDecision.status.toUpperCase()})` : 'Awaiting Approval'}
+            )}
+            {activeGraphNode === 'metric' && (
+              <p className="text-[#20272B] leading-relaxed">
+                Metric Definition: <strong>{activeRecord.metricName}</strong>. Formula: {activeRecord.definition}.
               </p>
-              <span className="inline-flex items-center gap-1 font-mono text-[10px] text-[#C5A978] mt-1">
-                <span>Inspect Audit</span>
-                <ArrowRight className="w-3 h-3" />
-              </span>
-            </button>
+            )}
+            {activeGraphNode === 'report' && (
+              <p className="text-[#20272B] leading-relaxed">
+                Source System: <strong>{activeRecord.reportingSource}</strong>. Reporting Window:{' '}
+                {activeRecord.reportingPeriod}. Publication Date: {activeRecord.publishedAt || 'Continuous Ingestion'}.
+              </p>
+            )}
+            {activeGraphNode === 'snapshot' && (
+              <p className="text-[#20272B] leading-relaxed">
+                Evidence Status: <strong>{activeRecord.status.toUpperCase()}</strong>. Freshness SLA:{' '}
+                {activeRecord.freshnessHours} hours. Summary: {activeRecord.observedSummary}.
+              </p>
+            )}
+            {activeGraphNode === 'decision' && (
+              <p className="text-[#20272B] leading-relaxed">
+                Linked Decision: <strong>{linkedDecision ? linkedDecision.id : 'Pending Sign-Off'}</strong>. Approved Amount:{' '}
+                {linkedDecision ? `$${linkedDecision.approvedAllocation.toLocaleString()}` : '—'}. Owner:{' '}
+                {linkedDecision ? linkedDecision.owner : 'Governance Engine'}.
+              </p>
+            )}
           </div>
         </div>
       )}

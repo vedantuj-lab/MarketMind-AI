@@ -1,4 +1,4 @@
-export type UserRole = 'super_admin' | 'agency_admin' | 'marketing_manager' | 'client';
+export type UserRole = 'super_admin' | 'agency_admin' | 'marketing_manager' | 'marketing_analyst' | 'client';
 
 export type WorkspaceSection =
   | 'overview'

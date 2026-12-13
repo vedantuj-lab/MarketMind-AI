@@ -90,54 +90,54 @@ export const BudgetIntelligencePage: React.FC = () => {
   }, [conflictingItems]);
 
   return (
-    <div className="space-y-6 text-[#20272B]">
+    <div className="space-y-6 text-[#DCC59B]">
       <PageHeader
-        eyebrow="Financial Intelligence · Capital Planning"
+        eyebrow="Financial Intelligence · Deep Emerald & Gold"
         title="Budget Intelligence"
         subtitle="Evaluate investment opportunities, control budget exposure and understand allocation trade-offs."
-        accentColor="#356C5B"
+        accentColor="#C2A36D"
         actions={
           <button
             type="button"
             onClick={() => navigate('/app/budget-conflicts')}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#E2E1DA] bg-white text-xs font-semibold text-[#20272B] hover:bg-[#F4F3EF] cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#C2A36D]/40 bg-[#1E5B47] text-xs font-semibold text-white hover:bg-[#39866A] cursor-pointer"
           >
-            <AlertTriangle className="w-3.5 h-3.5 text-[#C5A978]" />
+            <AlertTriangle className="w-3.5 h-3.5 text-[#DCC59B]" />
             <span>Conflict Analysis ({conflictingItems.length})</span>
           </button>
         }
       />
 
-      {/* Top Financial Summary: 4 Crisp Blocks */}
+      {/* Top Financial Summary: 4 Deep Emerald Blocks */}
       <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="rounded-xl bg-white border border-[#E2E1DA] p-4 space-y-1">
-          <p className="text-xs font-medium text-[#747C7D]">Total Available Budget</p>
-          <p className="font-mono text-2xl font-semibold text-[#20272B] tabular-nums">{formatUsd(availableBudget)}</p>
-          <p className="text-[11px] text-[#747C7D]">Authorized sample portfolio ceiling</p>
+        <div className="rounded-xl bg-[#164A3A] border border-[#39866A]/40 p-4 space-y-1">
+          <p className="text-xs font-medium text-[#8BAF9A]">Total Available Budget</p>
+          <p className="font-mono text-2xl font-semibold text-white tabular-nums">{formatUsd(availableBudget)}</p>
+          <p className="text-[11px] text-[#8BAF9A]">Authorized sample portfolio ceiling</p>
         </div>
-        <div className="rounded-xl bg-white border border-[#E2E1DA] p-4 space-y-1">
-          <p className="text-xs font-medium text-[#747C7D]">Committed Investment</p>
-          <p className="font-mono text-2xl font-semibold text-[#20272B] tabular-nums">{formatUsd(summary.committed)}</p>
-          <p className="text-[11px] text-[#747C7D]">Active run-rate across {allocations.length} plans</p>
+        <div className="rounded-xl bg-[#164A3A] border border-[#39866A]/40 p-4 space-y-1">
+          <p className="text-xs font-medium text-[#8BAF9A]">Committed Investment</p>
+          <p className="font-mono text-2xl font-semibold text-white tabular-nums">{formatUsd(summary.committed)}</p>
+          <p className="text-[11px] text-[#8BAF9A]">Active run-rate across {allocations.length} plans</p>
         </div>
-        <div className="rounded-xl bg-white border border-[#E2E1DA] p-4 space-y-1">
-          <p className="text-xs font-medium text-[#747C7D]">Proposed Allocation</p>
-          <p className="font-mono text-2xl font-semibold text-[#356C5B] tabular-nums">{formatUsd(summary.proposed)}</p>
-          <p className="text-[11px] text-[#356C5B]">
+        <div className="rounded-xl bg-[#164A3A] border border-[#39866A]/40 p-4 space-y-1">
+          <p className="text-xs font-medium text-[#8BAF9A]">Proposed Allocation</p>
+          <p className="font-mono text-2xl font-semibold text-[#DCC59B] tabular-nums">{formatUsd(summary.proposed)}</p>
+          <p className="text-[11px] text-[#8BAF9A]">
             {summary.proposed >= summary.committed ? '+' : ''}
             {formatUsd(summary.proposed - summary.committed)} net adjustment
           </p>
         </div>
-        <div className="rounded-xl bg-white border border-[#E2E1DA] p-4 space-y-1">
-          <p className="text-xs font-medium text-[#747C7D]">Unallocated Budget</p>
+        <div className="rounded-xl bg-[#164A3A] border border-[#39866A]/40 p-4 space-y-1">
+          <p className="text-xs font-medium text-[#8BAF9A]">Unallocated Budget</p>
           <p
             className={`font-mono text-2xl font-semibold tabular-nums ${
-              summary.unallocated < 0 ? 'text-[#C47D65]' : 'text-[#20272B]'
+              summary.unallocated < 0 ? 'text-[#B8795C]' : 'text-white'
             }`}
           >
             {formatUsd(summary.unallocated)}
           </p>
-          <p className="text-[11px] text-[#C5A978] font-medium">
+          <p className="text-[11px] text-[#C2A36D] font-medium">
             {summary.unallocated < 0 ? 'Over portfolio cap' : 'Remaining reserve capacity'}
           </p>
         </div>
@@ -146,19 +146,19 @@ export const BudgetIntelligencePage: React.FC = () => {
       {/* Main Split Financial Workspace */}
       <section className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
         {/* LEFT (8 cols): Campaign Allocation Table */}
-        <div className="xl:col-span-8 rounded-xl bg-white border border-[#E2E1DA] overflow-hidden">
-          <div className="px-5 py-4 border-b border-[#E2E1DA] flex flex-wrap items-center justify-between gap-2">
+        <div className="xl:col-span-8 rounded-xl bg-[#164A3A] border border-[#39866A]/40 overflow-hidden">
+          <div className="px-5 py-4 border-b border-[#39866A]/40 flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 className="text-sm font-semibold text-[#20272B]">Campaign Allocation Sheet</h3>
-              <p className="text-xs text-[#747C7D]">Adjust proposed budget inputs to test live financial totals</p>
+              <h3 className="text-sm font-semibold text-white">Campaign Allocation Sheet</h3>
+              <p className="text-xs text-[#8BAF9A]">Adjust proposed budget inputs to test live financial totals</p>
             </div>
-            <span className="font-mono text-[11px] text-[#747C7D]">{allocations.length} sample allocations</span>
+            <span className="font-mono text-[11px] text-[#8BAF9A]">{allocations.length} sample allocations</span>
           </div>
 
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-[#E2E1DA] bg-[#F4F3EF]/75 text-[#747C7D] font-mono text-[10.5px] uppercase tracking-wider">
+                <tr className="border-b border-[#39866A]/40 bg-[#1E5B47] text-[#8BAF9A] font-mono text-[10.5px] uppercase tracking-wider">
                   <th className="py-3 px-4">Campaign</th>
                   <th className="py-3 px-3">Client / Platform</th>
                   <th className="py-3 px-3 text-right">Current Budget</th>
@@ -168,7 +168,7 @@ export const BudgetIntelligencePage: React.FC = () => {
                   <th className="py-3 px-4 text-right">Recommendation</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E2E1DA] text-xs">
+              <tbody className="divide-y divide-[#39866A]/30 text-xs text-[#DCC59B]">
                 {allocations.map((alloc) => {
                   const delta = alloc.proposedAllocation - alloc.currentSpend;
                   const pct = alloc.currentSpend > 0 ? ((delta / alloc.currentSpend) * 100).toFixed(1) : '0.0';
@@ -183,24 +183,24 @@ export const BudgetIntelligencePage: React.FC = () => {
                           : 'approve';
 
                   return (
-                    <tr key={alloc.id} className="hover:bg-[#F4F3EF]/45 transition-colors">
+                    <tr key={alloc.id} className="hover:bg-[#1E5B47]/50 transition-colors">
                       <td className="py-3 px-4 min-w-[190px]">
                         <button
                           type="button"
                           onClick={() => navigate(`/app/campaigns/${alloc.campaignId}`)}
-                          className="font-semibold text-[#20272B] hover:text-[#356C5B] hover:underline text-left cursor-pointer"
+                          className="font-semibold text-white hover:text-[#DCC59B] hover:underline text-left cursor-pointer"
                         >
                           {alloc.campaignName}
                         </button>
-                        <p className="font-mono text-[10px] text-[#747C7D]">
+                        <p className="font-mono text-[10px] text-[#8BAF9A]">
                           {alloc.id} · Cap {formatUsd(alloc.campaignLimit)}
                         </p>
                       </td>
                       <td className="py-3 px-3 whitespace-nowrap">
-                        <p className="font-medium text-[#20272B]">{alloc.clientName}</p>
-                        <p className="text-[11px] text-[#747C7D]">{alloc.channel}</p>
+                        <p className="font-medium text-white">{alloc.clientName}</p>
+                        <p className="text-[11px] text-[#8BAF9A]">{alloc.channel}</p>
                       </td>
-                      <td className="py-3 px-3 text-right font-mono tabular-nums text-[#747C7D]">
+                      <td className="py-3 px-3 text-right font-mono tabular-nums text-[#8BAF9A]">
                         {formatUsd(alloc.currentSpend)}
                       </td>
                       <td className="py-3 px-3 text-right">
@@ -213,19 +213,19 @@ export const BudgetIntelligencePage: React.FC = () => {
                           onChange={(e) => updateAllocationProposed(alloc.id, Number(e.target.value))}
                           className={`w-28 text-right px-2.5 py-1.5 rounded-lg border font-mono text-xs font-semibold tabular-nums focus:outline-none ${
                             overCap
-                              ? 'border-[#C47D65] bg-[#C47D65]/10 text-[#9C4E35]'
-                              : 'border-[#E2E1DA] bg-[#FAF9F5] focus:border-[#356C5B]'
+                              ? 'border-[#B8795C] bg-[#B8795C]/20 text-[#E5987E]'
+                              : 'border-[#39866A]/50 bg-[#1E5B47] text-[#DCC59B] focus:border-[#DCC59B]'
                           }`}
                         />
                       </td>
                       <td
                         className={`py-3 px-3 text-right font-mono tabular-nums whitespace-nowrap ${
-                          delta > 0 ? 'text-[#356C5B]' : delta < 0 ? 'text-[#C47D65]' : 'text-[#747C7D]'
+                          delta > 0 ? 'text-[#8BAF9A]' : delta < 0 ? 'text-[#B8795C]' : 'text-[#8BAF9A]'
                         }`}
                       >
                         {delta > 0 ? '+' : ''}
                         {formatUsd(delta)}
-                        <span className="block text-[10px] text-[#747C7D]">
+                        <span className="block text-[10px] text-[#8BAF9A]">
                           {delta > 0 ? '+' : ''}
                           {pct}%
                         </span>
@@ -241,7 +241,7 @@ export const BudgetIntelligencePage: React.FC = () => {
                             onClick={() => decideAllocation(alloc.id, 'approved')}
                             title="Approve allocation"
                             aria-label={`Approve ${alloc.campaignName}`}
-                            className="w-7 h-7 rounded border border-[#356C5B]/30 text-[#356C5B] hover:bg-[#356C5B] hover:text-white flex items-center justify-center cursor-pointer"
+                            className="w-7 h-7 rounded border border-[#39866A] text-[#8BAF9A] hover:bg-[#39866A] hover:text-white flex items-center justify-center cursor-pointer"
                           >
                             <Check className="w-3.5 h-3.5" />
                           </button>
@@ -250,7 +250,7 @@ export const BudgetIntelligencePage: React.FC = () => {
                             onClick={() => decideAllocation(alloc.id, 'rejected')}
                             title="Reject allocation"
                             aria-label={`Reject ${alloc.campaignName}`}
-                            className="w-7 h-7 rounded border border-[#C47D65]/35 text-[#9C4E35] hover:bg-[#C47D65] hover:text-white flex items-center justify-center cursor-pointer"
+                            className="w-7 h-7 rounded border border-[#B8795C]/40 text-[#B8795C] hover:bg-[#B8795C] hover:text-white flex items-center justify-center cursor-pointer"
                           >
                             <X className="w-3.5 h-3.5" />
                           </button>
@@ -267,17 +267,19 @@ export const BudgetIntelligencePage: React.FC = () => {
         {/* RIGHT (4 cols): Distribution Chart + Conflict Analysis Panel */}
         <div className="xl:col-span-4 space-y-5">
           <ChartPanel
+            cardBg="bg-[#164A3A]"
+            borderColor="border-[#39866A]/40"
             title="Budget Distribution"
             subtitle="Current vs proposed allocation"
             controls={
-              <div className="inline-flex rounded-lg bg-[#F4F3EF] p-0.5 border border-[#E2E1DA]">
+              <div className="inline-flex rounded-lg bg-[#1E5B47] p-0.5 border border-[#39866A]/40">
                 {(['channel', 'client'] as const).map((t) => (
                   <button
                     key={t}
                     type="button"
                     onClick={() => setDistTab(t)}
                     className={`px-2.5 py-1 rounded text-[11px] font-medium capitalize cursor-pointer ${
-                      distTab === t ? 'bg-white text-[#20272B] shadow-xs' : 'text-[#747C7D]'
+                      distTab === t ? 'bg-[#39866A] text-white shadow-xs' : 'text-[#8BAF9A]'
                     }`}
                   >
                     By {t}
@@ -289,31 +291,31 @@ export const BudgetIntelligencePage: React.FC = () => {
             <div className="h-[240px] w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={distributionData} margin={{ top: 4, right: 6, left: 0, bottom: 0 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#E2E1DA" vertical={false} />
-                  <XAxis dataKey="label" tick={{ fontSize: 10.5, fill: '#747C7D' }} axisLine={false} tickLine={false} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#ffffff15" vertical={false} />
+                  <XAxis dataKey="label" tick={{ fontSize: 10.5, fill: '#8BAF9A' }} axisLine={false} tickLine={false} />
                   <YAxis
-                    tick={{ fontSize: 10.5, fill: '#747C7D' }}
+                    tick={{ fontSize: 10.5, fill: '#8BAF9A' }}
                     axisLine={false}
                     tickLine={false}
                     tickFormatter={(v) => `$${Math.round(v / 1000)}k`}
                   />
                   <Tooltip
-                    contentStyle={{ backgroundColor: '#FFFFFF', border: '1px solid #E2E1DA', borderRadius: 8, fontSize: 11 }}
+                    contentStyle={{ backgroundColor: '#164A3A', border: '1px solid rgba(255,255,255,0.15)', borderRadius: 8, fontSize: 11, color: '#DCC59B' }}
                     formatter={(val) => formatUsd(Number(val ?? 0))}
                   />
-                  <Bar dataKey="current" name="Current" fill="#C5A978" radius={[3, 3, 0, 0]} />
-                  <Bar dataKey="proposed" name="Proposed" fill="#356C5B" radius={[3, 3, 0, 0]} />
+                  <Bar dataKey="current" name="Current" fill="#C2A36D" radius={[3, 3, 0, 0]} />
+                  <Bar dataKey="proposed" name="Proposed" fill="#8BAF9A" radius={[3, 3, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
           </ChartPanel>
 
           {/* Budget Conflict Analysis Panel */}
-          <div className="rounded-xl bg-white border border-[#E2E1DA] p-5 space-y-4">
-            <div className="flex items-center justify-between border-b border-[#E2E1DA] pb-3">
+          <div className="rounded-xl bg-[#164A3A] border border-[#39866A]/40 p-5 space-y-4">
+            <div className="flex items-center justify-between border-b border-[#39866A]/40 pb-3">
               <div>
-                <h3 className="text-sm font-semibold text-[#20272B]">Budget Conflict Analysis</h3>
-                <p className="text-xs text-[#747C7D]">Cap exposure & trade-off summary</p>
+                <h3 className="text-sm font-semibold text-white">Budget Conflict Analysis</h3>
+                <p className="text-xs text-[#8BAF9A]">Cap exposure &amp; trade-off summary</p>
               </div>
               <StatusBadge
                 status={conflictingItems.length > 0 ? `${conflictingItems.length} flagged` : 'balanced'}
@@ -322,19 +324,19 @@ export const BudgetIntelligencePage: React.FC = () => {
             </div>
 
             <div className="grid grid-cols-2 gap-3 text-xs">
-              <div className="p-3 rounded-lg bg-[#F4F3EF]">
-                <span className="text-[11px] text-[#747C7D] block">Requested Amount</span>
-                <span className="font-mono text-sm font-semibold tabular-nums">{formatUsd(summary.proposed)}</span>
+              <div className="p-3 rounded-lg bg-[#1E5B47]">
+                <span className="text-[11px] text-[#8BAF9A] block">Requested Amount</span>
+                <span className="font-mono text-sm font-semibold text-white tabular-nums">{formatUsd(summary.proposed)}</span>
               </div>
-              <div className="p-3 rounded-lg bg-[#F4F3EF]">
-                <span className="text-[11px] text-[#747C7D] block">Available Amount</span>
-                <span className="font-mono text-sm font-semibold tabular-nums">{formatUsd(availableBudget)}</span>
+              <div className="p-3 rounded-lg bg-[#1E5B47]">
+                <span className="text-[11px] text-[#8BAF9A] block">Available Amount</span>
+                <span className="font-mono text-sm font-semibold text-white tabular-nums">{formatUsd(availableBudget)}</span>
               </div>
-              <div className="p-3 rounded-lg bg-[#F4F3EF] col-span-2 flex items-center justify-between">
-                <span className="text-[11px] text-[#747C7D]">Financial Shortfall / Variance</span>
+              <div className="p-3 rounded-lg bg-[#1E5B47] col-span-2 flex items-center justify-between">
+                <span className="text-[11px] text-[#8BAF9A]">Financial Shortfall / Variance</span>
                 <span
                   className={`font-mono text-sm font-semibold tabular-nums ${
-                    summary.shortfall > 0 ? 'text-[#9C4E35]' : 'text-[#356C5B]'
+                    summary.shortfall > 0 ? 'text-[#B8795C]' : 'text-[#8BAF9A]'
                   }`}
                 >
                   {summary.shortfall > 0 ? `-${formatUsd(summary.shortfall)} shortfall` : `${formatUsd(summary.unallocated)} reserve`}
@@ -343,17 +345,17 @@ export const BudgetIntelligencePage: React.FC = () => {
             </div>
 
             <div className="space-y-2">
-              <p className="font-mono text-[10.5px] uppercase tracking-wider text-[#747C7D]">
+              <p className="font-mono text-[10.5px] uppercase tracking-wider text-[#8BAF9A]">
                 Conflicting Campaigns ({conflictingItems.length})
               </p>
               {conflictingItems.length === 0 ? (
-                <p className="text-xs text-[#356C5B]">All proposed budgets sit within campaign limits and evidence checks.</p>
+                <p className="text-xs text-[#8BAF9A]">All proposed budgets sit within campaign limits and evidence checks.</p>
               ) : (
                 <ul className="space-y-1.5 text-xs">
                   {conflictingItems.slice(0, 4).map((c) => (
-                    <li key={c.id} className="flex items-center justify-between py-1 border-b border-[#E2E1DA] last:border-0">
-                      <span className="truncate font-medium pr-2">{c.campaignName}</span>
-                      <span className="font-mono text-[#9C4E35] shrink-0 tabular-nums">
+                    <li key={c.id} className="flex items-center justify-between py-1 border-b border-[#39866A]/30 last:border-0">
+                      <span className="truncate font-medium pr-2 text-white">{c.campaignName}</span>
+                      <span className="font-mono text-[#B8795C] shrink-0 tabular-nums">
                         {formatUsd(c.proposedAllocation)} / {formatUsd(c.campaignLimit)}
                       </span>
                     </li>
@@ -363,14 +365,14 @@ export const BudgetIntelligencePage: React.FC = () => {
             </div>
 
             {alternativeRebalance && (
-              <div className="pt-2 border-t border-[#E2E1DA] space-y-2.5">
+              <div className="pt-2 border-t border-[#39866A]/40 space-y-2.5">
                 <div>
-                  <p className="font-mono text-[10.5px] uppercase tracking-wider text-[#747C7D]">
+                  <p className="font-mono text-[10.5px] uppercase tracking-wider text-[#8BAF9A]">
                     Alternative Allocation
                   </p>
-                  <p className="text-xs text-[#20272B] mt-0.5">
+                  <p className="text-xs text-white mt-0.5">
                     Clamp <strong>{alternativeRebalance.campaignName}</strong> to compliant cap{' '}
-                    <span className="font-mono font-semibold">{formatUsd(alternativeRebalance.suggestedAmount)}</span>.
+                    <span className="font-mono font-semibold text-[#DCC59B]">{formatUsd(alternativeRebalance.suggestedAmount)}</span>.
                   </p>
                 </div>
                 <button
@@ -378,7 +380,7 @@ export const BudgetIntelligencePage: React.FC = () => {
                   onClick={() =>
                     updateAllocationProposed(alternativeRebalance.allocationId, alternativeRebalance.suggestedAmount)
                   }
-                  className="w-full py-2 rounded-lg bg-[#20272B] text-white text-xs font-semibold hover:bg-[#356C5B] cursor-pointer"
+                  className="w-full py-2 rounded-lg bg-[#39866A] text-white text-xs font-semibold hover:bg-[#1E5B47] cursor-pointer"
                 >
                   Apply Alternative Allocation
                 </button>
@@ -457,17 +459,17 @@ export const BudgetConflictsPage: React.FC = () => {
   }, [state.allocations, state.clients]);
 
   return (
-    <div className="space-y-6 text-[#20272B]">
+    <div className="space-y-6 text-[#DCC59B]">
       <PageHeader
         eyebrow="Financial Intelligence · Conflict Resolution"
         title={`Budget Conflicts (${conflicts.length})`}
         subtitle="Identify competing channel proposals, campaign ceiling breaches, and unverified expansion requests."
-        accentColor="#C5A978"
+        accentColor="#C2A36D"
         actions={
           <button
             type="button"
             onClick={() => navigate('/app/budget')}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#20272B] text-white text-xs font-semibold hover:bg-[#356C5B] cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#39866A] text-white text-xs font-semibold hover:bg-[#1E5B47] cursor-pointer"
           >
             <Scale className="w-3.5 h-3.5" />
             <span>Return to Budget Sheet</span>
@@ -477,6 +479,8 @@ export const BudgetConflictsPage: React.FC = () => {
 
       {conflicts.length === 0 ? (
         <EmptyState
+          cardBg="bg-[#164A3A]"
+          borderColor="border-[#39866A]/40"
           title="Zero Active Budget Conflicts"
           description="All proposed allocations comply with campaign limits, client envelopes, and evidence requirements."
           actionLabel="Open Budget Intelligence"
@@ -485,25 +489,25 @@ export const BudgetConflictsPage: React.FC = () => {
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {conflicts.map((cnf) => (
-            <div key={cnf.id} className="rounded-xl bg-white border border-[#E2E1DA] p-5 flex flex-col justify-between gap-4">
+            <div key={cnf.id} className="rounded-xl bg-[#164A3A] border border-[#39866A]/40 p-5 flex flex-col justify-between gap-4">
               <div className="space-y-2">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-[11px] text-[#747C7D]">
+                  <span className="font-mono text-[11px] text-[#8BAF9A]">
                     {cnf.id} · {cnf.clientName}
                   </span>
                   <StatusBadge status={cnf.severity} kind={cnf.severity === 'high' ? 'critical' : 'warning'} />
                 </div>
-                <h3 className="text-sm font-semibold text-[#20272B]">{cnf.title}</h3>
-                <p className="text-xs text-[#747C7D] leading-relaxed">{cnf.detail}</p>
+                <h3 className="text-sm font-semibold text-white">{cnf.title}</h3>
+                <p className="text-xs text-[#8BAF9A] leading-relaxed">{cnf.detail}</p>
               </div>
-              <div className="pt-3 border-t border-[#E2E1DA] flex items-center justify-between gap-3">
-                <span className="font-mono text-xs text-[#747C7D]">
-                  Compliant cap: <strong className="text-[#20272B]">{formatUsd(cnf.suggestedCap)}</strong>
+              <div className="pt-3 border-t border-[#39866A]/40 flex items-center justify-between gap-3">
+                <span className="font-mono text-xs text-[#8BAF9A]">
+                  Compliant cap: <strong className="text-white">{formatUsd(cnf.suggestedCap)}</strong>
                 </span>
                 <button
                   type="button"
                   onClick={() => updateAllocationProposed(cnf.allocationId, cnf.suggestedCap)}
-                  className="px-3.5 py-2 rounded-lg bg-[#356C5B] text-white text-xs font-semibold hover:bg-[#20272B] cursor-pointer"
+                  className="px-3.5 py-2 rounded-lg bg-[#39866A] text-white text-xs font-semibold hover:bg-[#1E5B47] cursor-pointer"
                 >
                   Apply Compliant Cap
                 </button>

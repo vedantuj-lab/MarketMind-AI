@@ -1,4 +1,4 @@
-export type DemoRole = 'super_admin' | 'agency_admin' | 'marketing_manager' | 'client';
+export type DemoRole = 'super_admin' | 'agency_admin' | 'marketing_manager' | 'marketing_analyst' | 'client';
 
 export type ChannelName = 'Google Ads' | 'Meta Ads' | 'TikTok Ads' | 'LinkedIn Ads' | 'Amazon Ads';
 

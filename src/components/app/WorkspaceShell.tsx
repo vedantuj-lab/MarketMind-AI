@@ -20,41 +20,43 @@ export interface RouteMeta {
 
 export function getRouteMeta(pathname: string): RouteMeta {
   if (pathname.startsWith('/app/campaigns/')) {
-    return { title: 'Campaign Detail', section: 'Campaign Intelligence', canvasBg: 'bg-[#F3F5F8]' };
+    return { title: 'Campaign Detail', section: 'Campaign Intelligence', canvasBg: 'bg-[#172033]' };
   }
   switch (pathname) {
     case '/app/dashboard':
-      return { title: 'Decision Intelligence Overview', section: 'Overview', canvasBg: 'bg-[#F4F3EF]' };
+      return { title: 'Decision Intelligence Overview', section: 'Overview', canvasBg: 'bg-[#1A2226]' };
     case '/app/campaigns':
-      return { title: 'Campaigns', section: 'Campaign Intelligence', canvasBg: 'bg-[#F3F5F8]' };
+      return { title: 'Campaigns', section: 'Campaign Intelligence', canvasBg: 'bg-[#172033]' };
     case '/app/creative':
-      return { title: 'Creative Intelligence', section: 'Campaign Intelligence', canvasBg: 'bg-[#F6F3F7]' };
+      return { title: 'Creative Intelligence', section: 'Campaign Intelligence', canvasBg: 'bg-[#291B28]' };
     case '/app/evidence':
-      return { title: 'Evidence Center', section: 'Campaign Intelligence', canvasBg: 'bg-[#F5F2EA]' };
+      return { title: 'Evidence Center', section: 'Campaign Intelligence', canvasBg: 'bg-[#22281E]' };
     case '/app/budget':
-      return { title: 'Budget Intelligence', section: 'Financial Intelligence', canvasBg: 'bg-[#FAF9F5]' };
+      return { title: 'Budget Intelligence', section: 'Financial Intelligence', canvasBg: 'bg-[#103328]' };
     case '/app/budget-conflicts':
-      return { title: 'Budget Conflicts', section: 'Financial Intelligence', canvasBg: 'bg-[#FAF9F5]' };
+      return { title: 'Budget Conflicts', section: 'Financial Intelligence', canvasBg: 'bg-[#103328]' };
     case '/app/measurement-debt':
-      return { title: 'Measurement Debt', section: 'Financial Intelligence', canvasBg: 'bg-[#F6F1EA]' };
+      return { title: 'Measurement Debt', section: 'Financial Intelligence', canvasBg: 'bg-[#4A241A]' };
     case '/app/simulator':
-      return { title: 'Decision Simulator', section: 'Decision Workspace', canvasBg: 'bg-[#EFEFE9]' };
+      return { title: 'Decision Simulator', section: 'Decision Workspace', canvasBg: 'bg-[#1A2226]' };
     case '/app/experiments':
-      return { title: 'Experiment Lab', section: 'Decision Workspace', canvasBg: 'bg-[#F1F6F8]' };
+      return { title: 'Experiment Lab', section: 'Decision Workspace', canvasBg: 'bg-[#1C1E38]' };
     case '/app/decisions':
-      return { title: 'Decision History', section: 'Decision Workspace', canvasBg: 'bg-[#F3F5F7]' };
+      return { title: 'Decision History', section: 'Decision Workspace', canvasBg: 'bg-[#1A232E]' };
     case '/app/clients':
-      return { title: 'Clients', section: 'Organization', canvasBg: 'bg-[#F4F3EF]' };
+      return { title: 'Clients', section: 'Organization', canvasBg: 'bg-[#282E25]' };
     case '/app/team':
-      return { title: 'Team & Roles', section: 'Organization', canvasBg: 'bg-[#F4F3EF]' };
+      return { title: 'Team & Roles', section: 'Organization', canvasBg: 'bg-[#1A2226]' };
     case '/app/integrations':
-      return { title: 'Integrations', section: 'Organization', canvasBg: 'bg-[#F3F5F8]' };
+      return { title: 'Integrations', section: 'Organization', canvasBg: 'bg-[#172033]' };
+    case '/app/notifications':
+      return { title: 'Notifications & Alerts', section: 'Organization', canvasBg: 'bg-[#1A2226]' };
     case '/app/settings':
-      return { title: 'Settings', section: 'Preferences', canvasBg: 'bg-[#F4F3EF]' };
+      return { title: 'Settings', section: 'Preferences', canvasBg: 'bg-[#1A2226]' };
     case '/app/help':
-      return { title: 'Help & Support', section: 'Preferences', canvasBg: 'bg-[#F4F3EF]' };
+      return { title: 'Help & Support', section: 'Preferences', canvasBg: 'bg-[#1A2226]' };
     default:
-      return { title: 'Decision Intelligence Overview', section: 'Overview', canvasBg: 'bg-[#F4F3EF]' };
+      return { title: 'Decision Intelligence Overview', section: 'Overview', canvasBg: 'bg-[#1A2226]' };
   }
 }
 

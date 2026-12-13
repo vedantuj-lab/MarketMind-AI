@@ -9,25 +9,36 @@
 }
 
 :root {
-  --mm-bg: #F4F3EF;
-  --mm-surface: #FFFFFF;
-  --mm-border: #E2E1DA;
-  --mm-text: #20272B;
-  --mm-muted: #747C7D;
-  --mm-nav: #202A2D;
-  --mm-emerald: #356C5B;
-  --mm-copper: #B77D61;
-  --mm-gold: #C5A978;
-  --mm-blue: #667D9B;
-  --mm-lavender: #9589AC;
-  --mm-terracotta: #C47D65;
+  /* Core Brand Colors */
+  --mm-graphite: #202B30;
+  --mm-petrol: #173E3A;
+  --mm-jade: #558A78;
+  --mm-champagne: #D9BD91;
+  --mm-copper: #C68E72;
+  --mm-ivory: #F6F3ED;
+  --mm-mist: #EDF1EF;
+  --mm-slate: #778582;
+
+  /* Section Palettes */
+  --mm-landing-bg: #123A36;
+  --mm-auth-bg: #30243C;
+  --mm-dashboard-bg: #1A2226;
+  --mm-campaign-bg: #172033;
+  --mm-budget-bg: #103328;
+  --mm-evidence-bg: #22281E;
+  --mm-creative-bg: #291B28;
+  --mm-experiment-bg: #1C1E38;
+  --mm-debt-bg: #4A241A;
+  --mm-simulator-bg: #1A2226;
+  --mm-decision-bg: #1A232E;
+  --mm-client-bg: #282E25;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: var(--mm-bg);
-    color: var(--mm-text);
+    background-color: #1A2226;
+    color: #F6F3ED;
     scroll-behavior: smooth;
   }
 
@@ -42,10 +53,41 @@
   }
 }
 
+/* Custom Multi-Palette Utilities */
+.mm-hero-gradient {
+  background: radial-gradient(circle at 85% 20%, rgba(217, 189, 145, 0.18) 0%, transparent 40%),
+              radial-gradient(circle at 15% 80%, rgba(85, 138, 120, 0.22) 0%, transparent 45%),
+              linear-gradient(135deg, #173E3A 0%, #183B35 45%, #202B30 100%);
+}
+
+.mm-petrol-gradient {
+  background: linear-gradient(135deg, #123A36 0%, #183B35 60%, #202B30 100%);
+}
+
+.mm-auth-gradient {
+  background: radial-gradient(circle at 20% 20%, rgba(180, 124, 131, 0.2) 0%, transparent 50%),
+              linear-gradient(135deg, #30243C 0%, #49334F 50%, #24242B 100%);
+}
+
 .mm-subtle-grid {
-  background-image: linear-gradient(to right, rgba(32, 39, 43, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(32, 39, 43, 0.035) 1px, transparent 1px);
+  background-image: linear-gradient(to right, rgba(217, 189, 145, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(217, 189, 145, 0.05) 1px, transparent 1px);
   background-size: 48px 48px;
+}
+
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-hero-entrance {
+  animation: heroFadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {

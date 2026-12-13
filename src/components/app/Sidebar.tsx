@@ -77,6 +77,7 @@ const ROLE_LABELS: Record<DemoRole, string> = {
   super_admin: 'Super Admin',
   agency_admin: 'Agency Admin',
   marketing_manager: 'Marketing Manager',
+  marketing_analyst: 'Marketing Analyst',
   client: 'Client Reviewer',
 };
 

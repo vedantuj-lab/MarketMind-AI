@@ -17,6 +17,7 @@ const ROLE_LABELS: Record<DemoRole, string> = {
   super_admin: 'Super Admin',
   agency_admin: 'Agency Admin',
   marketing_manager: 'Marketing Manager',
+  marketing_analyst: 'Marketing Analyst',
   client: 'Client Reviewer',
 };
 
@@ -87,7 +88,7 @@ export const TopHeader: React.FC<TopHeaderProps> = ({ section, title }) => {
   };
 
   return (
-    <header className="sticky top-0 z-30 bg-white border-b border-[#E2E1DA]">
+    <header className="sticky top-0 z-30 bg-[#20262B] text-[#F6F3ED] border-b border-white/10 shadow-md">
       <div className="px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
         {/* Left: Breadcrumb + Page Title */}
         <div className="flex items-center gap-3 min-w-0">
@@ -97,17 +98,17 @@ export const TopHeader: React.FC<TopHeaderProps> = ({ section, title }) => {
             className="md:hidden shrink-0 cursor-pointer"
             aria-label="MarketMind Overview"
           >
-            <BrandLogo variant="compact" tone="dark" />
+            <BrandLogo variant="compact" tone="light" />
           </button>
           <div className="min-w-0">
-            <div className="flex items-center gap-2 text-[11px] font-mono text-[#747C7D] truncate">
+            <div className="flex items-center gap-2 text-[11px] font-mono text-[#89918F] truncate">
               <span>{state.workspaceName}</span>
               <span aria-hidden="true">/</span>
-              <span className="text-[#356C5B] font-medium">{section}</span>
+              <span className="text-[#DCC59B] font-medium">{section}</span>
               <span aria-hidden="true" className="hidden sm:inline">·</span>
-              <span className="hidden sm:inline text-[#B77D61] font-medium">SAMPLE DATA</span>
+              <span className="hidden sm:inline text-[#BD806A] font-medium">SAMPLE DATA</span>
             </div>
-            <h1 className="text-sm sm:text-base font-semibold text-[#20272B] truncate">{title}</h1>
+            <h1 className="text-sm sm:text-base font-semibold text-white truncate">{title}</h1>
           </div>
         </div>
 
@@ -115,8 +116,8 @@ export const TopHeader: React.FC<TopHeaderProps> = ({ section, title }) => {
         <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
           {/* Global Search */}
           <div className="relative hidden lg:block">
-            <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-[#E2E1DA] bg-[#F4F3EF]/60 w-56 xl:w-64 focus-within:border-[#356C5B] focus-within:bg-white transition-colors">
-              <Search className="w-3.5 h-3.5 text-[#747C7D] shrink-0" />
+            <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-white/15 bg-white/5 w-56 xl:w-64 focus-within:border-[#DCC59B] focus-within:bg-white/10 transition-colors">
+              <Search className="w-3.5 h-3.5 text-[#89918F] shrink-0" />
               <input
                 type="text"
                 value={searchQuery}
@@ -124,7 +125,7 @@ export const TopHeader: React.FC<TopHeaderProps> = ({ section, title }) => {
                 onBlur={() => setTimeout(() => setSearchFocused(false), 180)}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search campaigns, IDs, clients..."
-                className="w-full bg-transparent text-xs text-[#20272B] placeholder-[#747C7D] focus:outline-none"
+                className="w-full bg-transparent text-xs text-white placeholder-[#89918F] focus:outline-none"
               />
             </div>
             {searchFocused && searchQuery.trim().length > 0 && (
@@ -152,17 +153,17 @@ export const TopHeader: React.FC<TopHeaderProps> = ({ section, title }) => {
           </div>
 
           {/* Date / Reporting Period Selector */}
-          <div className="hidden xl:flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-[#E2E1DA] bg-white text-xs text-[#20272B]">
-            <Calendar className="w-3.5 h-3.5 text-[#747C7D]" />
+          <div className="hidden xl:flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-white/15 bg-white/5 text-xs text-white">
+            <Calendar className="w-3.5 h-3.5 text-[#DCC59B]" />
             <select
               aria-label="Reporting period selector"
               value={state.reportingPeriod}
               onChange={(e) => setReportingPeriod(e.target.value as typeof state.reportingPeriod)}
-              className="bg-transparent font-mono text-xs focus:outline-none cursor-pointer"
+              className="bg-transparent font-mono text-xs focus:outline-none cursor-pointer text-white"
             >
-              <option value="Oct 1–31, 2026">Oct 1–31, 2026</option>
-              <option value="Sep 1–30, 2026">Sep 1–30, 2026</option>
-              <option value="Q3 2026">Q3 2026</option>
+              <option value="Oct 1–31, 2026" className="text-[#20272B]">Oct 1–31, 2026</option>
+              <option value="Sep 1–30, 2026" className="text-[#20272B]">Sep 1–30, 2026</option>
+              <option value="Q3 2026" className="text-[#20272B]">Q3 2026</option>
             </select>
           </div>
 
@@ -171,11 +172,11 @@ export const TopHeader: React.FC<TopHeaderProps> = ({ section, title }) => {
             aria-label="Header client workspace selector"
             value={state.selectedClientScope}
             onChange={(e) => setClientScope(e.target.value)}
-            className="hidden sm:block px-2.5 py-1.5 rounded-lg border border-[#E2E1DA] bg-white text-xs font-medium text-[#20272B] cursor-pointer min-h-[36px]"
+            className="hidden sm:block px-2.5 py-1.5 rounded-lg border border-white/15 bg-white/5 text-xs font-medium text-white cursor-pointer min-h-[36px]"
           >
-            {state.role !== 'client' && <option value="all">All 5 Clients</option>}
+            {state.role !== 'client' && <option value="all" className="text-[#20272B]">All 5 Clients</option>}
             {state.clients.map((cl) => (
-              <option key={cl.id} value={cl.id}>
+              <option key={cl.id} value={cl.id} className="text-[#20272B]">
                 {cl.name}
               </option>
             ))}

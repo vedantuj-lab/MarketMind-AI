@@ -44,17 +44,17 @@ export const ExperimentsPage: React.FC = () => {
   };
 
   return (
-    <div className="space-y-6 text-[#20272B]">
+    <div className="space-y-6 text-[#A394BD]">
       <PageHeader
-        eyebrow="Experiment Lab · Indigo, Lavender & Pale Cyan"
+        eyebrow="Experiment Lab · Midnight Indigo, Violet & Cyan"
         title={`Experiment Lab (${experiments.length})`}
         subtitle="Controlled A/B hypotheses paired with secondary guardrail checks and strict statistical honesty."
-        accentColor="#9589AC"
+        accentColor="#83AEB5"
         actions={
           <button
             type="button"
             onClick={() => setModalOpen(true)}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#20272B] text-white text-xs font-semibold hover:bg-[#9589AC] cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#484575] border border-[#856EAA]/40 text-white text-xs font-semibold hover:bg-[#856EAA] cursor-pointer"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>Create Demo Experiment</span>
@@ -62,14 +62,14 @@ export const ExperimentsPage: React.FC = () => {
         }
       />
 
-      <div className="flex flex-wrap gap-1.5 bg-white border border-[#E2E1DA] p-1 rounded-lg w-fit">
+      <div className="flex flex-wrap gap-1.5 bg-[#292C54] border border-[#856EAA]/40 p-1 rounded-lg w-fit">
         {(['all', 'planned', 'active', 'completed', 'inconclusive'] as const).map((tab) => (
           <button
             key={tab}
             type="button"
             onClick={() => setStatusTab(tab)}
             className={`px-3.5 py-1.5 rounded font-mono text-xs uppercase cursor-pointer transition-colors ${
-              statusTab === tab ? 'bg-[#2A2C58] text-white font-semibold' : 'text-[#747C7D] hover:text-[#20272B]'
+              statusTab === tab ? 'bg-[#856EAA] text-white font-semibold' : 'text-[#A394BD] hover:text-white'
             }`}
           >
             {tab}
@@ -79,6 +79,8 @@ export const ExperimentsPage: React.FC = () => {
 
       {experiments.length === 0 ? (
         <EmptyState
+          cardBg="bg-[#292C54]"
+          borderColor="border-[#856EAA]/40"
           title="No experiments in this tab"
           description="Switch status tabs or create a new demo experiment proposal."
           actionLabel="View All Experiments"
@@ -87,13 +89,13 @@ export const ExperimentsPage: React.FC = () => {
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
           {experiments.map((exp) => (
-            <div key={exp.id} className="rounded-xl bg-white border border-[#E2E1DA] p-5 space-y-4">
+            <div key={exp.id} className="rounded-xl bg-[#292C54] border border-[#856EAA]/40 p-5 space-y-4">
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <p className="font-mono text-[11px] text-[#9589AC] font-semibold">
+                  <p className="font-mono text-[11px] text-[#83AEB5] font-semibold">
                     {exp.id} · {exp.campaignName} ({exp.campaignId})
                   </p>
-                  <h3 className="text-base font-semibold text-[#20272B] mt-0.5">{exp.title}</h3>
+                  <h3 className="text-base font-semibold text-white mt-0.5">{exp.title}</h3>
                 </div>
                 <div className="flex items-center gap-2">
                   <StatusBadge status={exp.status} />
@@ -101,30 +103,30 @@ export const ExperimentsPage: React.FC = () => {
                     aria-label={`Status for ${exp.title}`}
                     value={exp.status}
                     onChange={(e) => updateExperimentStatus(exp.id, e.target.value as DemoExperiment['status'])}
-                    className="px-2 py-1 rounded border border-[#E2E1DA] bg-[#F1F6F8] font-mono text-[10.5px] uppercase cursor-pointer"
+                    className="px-2 py-1 rounded border border-[#856EAA]/40 bg-[#484575] font-mono text-[10.5px] text-white uppercase cursor-pointer"
                   >
-                    <option value="planned">Planned</option>
-                    <option value="active">Active</option>
-                    <option value="completed">Completed</option>
-                    <option value="inconclusive">Inconclusive</option>
+                    <option value="planned" className="text-[#20272B]">Planned</option>
+                    <option value="active" className="text-[#20272B]">Active</option>
+                    <option value="completed" className="text-[#20272B]">Completed</option>
+                    <option value="inconclusive" className="text-[#20272B]">Inconclusive</option>
                   </select>
                 </div>
               </div>
 
-              <p className="text-xs text-[#747C7D] leading-relaxed">{exp.hypothesis}</p>
+              <p className="text-xs text-[#A394BD] leading-relaxed">{exp.hypothesis}</p>
 
-              <div className="grid grid-cols-3 gap-2 font-mono text-xs bg-[#F1F6F8] rounded-lg p-3">
+              <div className="grid grid-cols-3 gap-2 font-mono text-xs bg-[#484575] rounded-lg p-3 text-white">
                 <div>
-                  <span className="text-[10px] text-[#747C7D] block">PRIMARY</span>
+                  <span className="text-[10px] text-[#83AEB5] block">PRIMARY</span>
                   <span className="font-semibold">{exp.primaryMetric}</span>
                 </div>
                 <div>
-                  <span className="text-[10px] text-[#747C7D] block">GUARDRAIL</span>
+                  <span className="text-[10px] text-[#83AEB5] block">GUARDRAIL</span>
                   <span className="font-semibold">{exp.secondaryMetric}</span>
                 </div>
                 <div>
-                  <span className="text-[10px] text-[#747C7D] block">BUDGET / DAYS</span>
-                  <span className="font-semibold tabular-nums">
+                  <span className="text-[10px] text-[#83AEB5] block">BUDGET / DAYS</span>
+                  <span className="font-semibold tabular-nums text-[#83AEB5]">
                     {formatUsd(exp.budget)} · {exp.durationDays}d
                   </span>
                 </div>
@@ -134,12 +136,12 @@ export const ExperimentsPage: React.FC = () => {
                 {exp.arms.map((arm) => {
                   const convRate = arm.sampleSize > 0 ? ((arm.conversions / arm.sampleSize) * 100).toFixed(2) : '—';
                   return (
-                    <div key={arm.name} className="rounded-lg border border-[#E2E1DA] p-3 space-y-1">
-                      <p className="text-xs font-semibold text-[#20272B]">{arm.name}</p>
-                      <p className="font-mono text-xs text-[#2A2C58] tabular-nums">
+                    <div key={arm.name} className="rounded-lg bg-[#484575]/60 border border-[#8296C2]/40 p-3 space-y-1">
+                      <p className="text-xs font-semibold text-white">{arm.name}</p>
+                      <p className="font-mono text-xs text-[#83AEB5] tabular-nums">
                         n = {arm.sampleSize.toLocaleString()} · Conv = {arm.conversions} ({convRate}%)
                       </p>
-                      <p className="font-mono text-[11px] text-[#747C7D] tabular-nums">
+                      <p className="font-mono text-[11px] text-[#A394BD] tabular-nums">
                         Secondary: {arm.sampleSize > 0 ? `${arm.secondaryValue}%` : '—'}
                       </p>
                     </div>
@@ -150,11 +152,11 @@ export const ExperimentsPage: React.FC = () => {
               <div
                 className={`rounded-lg p-3 text-xs leading-relaxed border ${
                   exp.significanceSupported
-                    ? 'bg-[#F1F6F8] border-[#9589AC]/30 text-[#20272B]'
-                    : 'bg-[#F6F1EA] border-[#C5A978]/40 text-[#20272B]'
+                    ? 'bg-[#484575] border-[#83AEB5]/40 text-white'
+                    : 'bg-[#484575]/40 border-[#856EAA]/30 text-[#A394BD]'
                 }`}
               >
-                <span className="font-mono text-[10px] uppercase font-semibold block mb-0.5 text-[#747C7D]">
+                <span className="font-mono text-[10px] uppercase font-semibold block mb-0.5 text-[#83AEB5]">
                   {exp.significanceSupported ? 'Verified Sample Verdict' : 'Honest Statistical Note (Significance Unsupported)'}
                 </span>
                 {exp.statisticalNote}
@@ -165,14 +167,14 @@ export const ExperimentsPage: React.FC = () => {
       )}
 
       {modalOpen && (
-        <div className="fixed inset-0 z-50 bg-[#20272B]/40 flex items-center justify-center p-4" onClick={() => setModalOpen(false)}>
-          <div className="w-full max-w-lg rounded-xl bg-white border border-[#E2E1DA] p-6 space-y-4 shadow-2xl" onClick={(e) => e.stopPropagation()}>
-            <div className="flex items-center justify-between border-b border-[#E2E1DA] pb-3">
+        <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4" onClick={() => setModalOpen(false)}>
+          <div className="w-full max-w-lg rounded-xl bg-[#292C54] border border-[#856EAA]/40 p-6 space-y-4 shadow-2xl text-white" onClick={(e) => e.stopPropagation()}>
+            <div className="flex items-center justify-between border-b border-[#856EAA]/40 pb-3">
               <div className="flex items-center gap-2">
-                <FlaskConical className="w-4 h-4 text-[#9589AC]" />
+                <FlaskConical className="w-4 h-4 text-[#83AEB5]" />
                 <h3 className="text-sm font-semibold">Create Demo Experiment</h3>
               </div>
-              <button type="button" onClick={() => setModalOpen(false)} className="cursor-pointer">
+              <button type="button" onClick={() => setModalOpen(false)} className="cursor-pointer text-[#A394BD] hover:text-white">
                 <X className="w-4 h-4" />
               </button>
             </div>
@@ -185,7 +187,7 @@ export const ExperimentsPage: React.FC = () => {
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder="UGC Proof Opening vs Product Demo Hook"
-                  className="w-full px-3 py-2 rounded-lg border border-[#E2E1DA]"
+                  className="w-full px-3 py-2 rounded-lg border border-[#856EAA]/40 bg-[#484575] text-white placeholder-[#A394BD]"
                 />
               </div>
               <div>
@@ -193,10 +195,10 @@ export const ExperimentsPage: React.FC = () => {
                 <select
                   value={campaignId}
                   onChange={(e) => setCampaignId(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg border border-[#E2E1DA]"
+                  className="w-full px-3 py-2 rounded-lg border border-[#856EAA]/40 bg-[#484575] text-white"
                 >
                   {state.campaigns.map((c) => (
-                    <option key={c.id} value={c.id}>
+                    <option key={c.id} value={c.id} className="text-[#20272B]">
                       {c.id} · {c.name} ({c.clientName})
                     </option>
                   ))}
@@ -209,32 +211,32 @@ export const ExperimentsPage: React.FC = () => {
                   rows={2}
                   value={hypothesis}
                   onChange={(e) => setHypothesis(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg border border-[#E2E1DA]"
+                  className="w-full px-3 py-2 rounded-lg border border-[#856EAA]/40 bg-[#484575] text-white"
                 />
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="block font-semibold mb-1">Primary Metric</label>
-                  <input type="text" value={primaryMetric} onChange={(e) => setPrimaryMetric(e.target.value)} className="w-full px-3 py-2 rounded-lg border border-[#E2E1DA]" />
+                  <input type="text" value={primaryMetric} onChange={(e) => setPrimaryMetric(e.target.value)} className="w-full px-3 py-2 rounded-lg border border-[#856EAA]/40 bg-[#484575] text-white" />
                 </div>
                 <div>
                   <label className="block font-semibold mb-1">Secondary Guardrail</label>
-                  <input type="text" value={secondaryMetric} onChange={(e) => setSecondaryMetric(e.target.value)} className="w-full px-3 py-2 rounded-lg border border-[#E2E1DA]" />
+                  <input type="text" value={secondaryMetric} onChange={(e) => setSecondaryMetric(e.target.value)} className="w-full px-3 py-2 rounded-lg border border-[#856EAA]/40 bg-[#484575] text-white" />
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="block font-semibold mb-1">Test Budget ($)</label>
-                  <input type="number" min={1000} step={500} value={budget} onChange={(e) => setBudget(Number(e.target.value))} className="w-full px-3 py-2 rounded-lg border border-[#E2E1DA] font-mono" />
+                  <input type="number" min={1000} step={500} value={budget} onChange={(e) => setBudget(Number(e.target.value))} className="w-full px-3 py-2 rounded-lg border border-[#856EAA]/40 bg-[#484575] text-white font-mono" />
                 </div>
                 <div>
                   <label className="block font-semibold mb-1">Duration (Days)</label>
-                  <input type="number" min={7} max={90} value={durationDays} onChange={(e) => setDurationDays(Number(e.target.value))} className="w-full px-3 py-2 rounded-lg border border-[#E2E1DA] font-mono" />
+                  <input type="number" min={7} max={90} value={durationDays} onChange={(e) => setDurationDays(Number(e.target.value))} className="w-full px-3 py-2 rounded-lg border border-[#856EAA]/40 bg-[#484575] text-white font-mono" />
                 </div>
               </div>
               <div className="flex justify-end gap-2 pt-2">
-                <button type="button" onClick={() => setModalOpen(false)} className="px-4 py-2 rounded-lg border border-[#E2E1DA] cursor-pointer">Cancel</button>
-                <button type="submit" className="px-4 py-2 rounded-lg bg-[#2A2C58] text-white font-semibold cursor-pointer">Save Experiment</button>
+                <button type="button" onClick={() => setModalOpen(false)} className="px-4 py-2 rounded-lg border border-[#856EAA]/40 cursor-pointer text-[#A394BD]">Cancel</button>
+                <button type="submit" className="px-4 py-2 rounded-lg bg-[#856EAA] text-white font-semibold cursor-pointer">Save Experiment</button>
               </div>
             </form>
           </div>

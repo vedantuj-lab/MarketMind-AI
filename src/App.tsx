@@ -22,6 +22,7 @@ import {
   ClientsPage,
   HelpPage,
   IntegrationsPage,
+  NotificationsPage,
   SettingsPage,
   TeamPage,
 } from './components/app/OrganizationPages';
@@ -32,9 +33,14 @@ const PUBLIC_ROUTES = new Set([
   '/solutions',
   '/how-it-works',
   '/about',
+  '/contact',
   '/login',
   '/register',
   '/forgot-password',
+  '/reset-password',
+  '/verify-email',
+  '/workspace-create',
+  '/invitation',
 ]);
 
 const AppRoutes: React.FC = () => {
@@ -103,6 +109,9 @@ const AppRoutes: React.FC = () => {
         break;
       case '/app/integrations':
         content = <IntegrationsPage />;
+        break;
+      case '/app/notifications':
+        content = <NotificationsPage />;
         break;
       case '/app/settings':
         content = <SettingsPage />;

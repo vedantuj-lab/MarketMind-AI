@@ -13,20 +13,20 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
   eyebrow,
   title,
   subtitle,
-  accentColor = '#356C5B',
+  accentColor = '#DCC59B',
   actions,
 }) => (
-  <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-5 border-b border-[#E2E1DA]">
+  <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-5 border-b border-white/12">
     <div className="space-y-1 max-w-3xl">
       {eyebrow && (
-        <p className="font-mono text-[11px] uppercase tracking-[0.12em] font-medium" style={{ color: accentColor }}>
+        <p className="font-mono text-[11px] uppercase tracking-[0.14em] font-semibold" style={{ color: accentColor }}>
           {eyebrow}
         </p>
       )}
-      <h2 className="font-serif text-[28px] sm:text-[34px] leading-[1.12] tracking-[-0.015em] text-[#20272B]">
+      <h2 className="font-serif text-[28px] sm:text-[34px] leading-[1.12] tracking-[-0.015em] text-[#F6F3ED]">
         {title}
       </h2>
-      <p className="text-sm text-[#747C7D] leading-relaxed">{subtitle}</p>
+      <p className="text-sm text-[#89918F] leading-relaxed">{subtitle}</p>
     </div>
     {actions && <div className="flex flex-wrap items-center gap-2.5 shrink-0">{actions}</div>}
   </div>
@@ -41,6 +41,8 @@ export interface MetricCardProps {
   statusTone?: 'ok' | 'warn' | 'risk' | 'neutral';
   sparkline?: number[];
   strokeColor?: string;
+  cardBg?: string;
+  borderColor?: string;
   onClick?: () => void;
 }
 
@@ -52,7 +54,9 @@ export const MetricCard: React.FC<MetricCardProps> = ({
   statusLabel,
   statusTone = 'neutral',
   sparkline = [40, 44, 42, 48, 46, 52, 55],
-  strokeColor = '#356C5B',
+  strokeColor = '#558A78',
+  cardBg = 'bg-[#20262B]',
+  borderColor = 'border-white/12',
   onClick,
 }) => {
   const min = Math.min(...sparkline);
@@ -68,37 +72,37 @@ export const MetricCard: React.FC<MetricCardProps> = ({
 
   const deltaColor =
     deltaTone === 'positive'
-      ? 'text-[#356C5B]'
+      ? 'text-[#558A78]'
       : deltaTone === 'negative'
-        ? 'text-[#C47D65]'
-        : 'text-[#747C7D]';
+        ? 'text-[#BD806A]'
+        : 'text-[#89918F]';
 
   const statusTextColor =
     statusTone === 'ok'
-      ? 'text-[#356C5B]'
+      ? 'text-[#558A78]'
       : statusTone === 'warn'
-        ? 'text-[#9B7A43]'
+        ? 'text-[#DCC59B]'
         : statusTone === 'risk'
-          ? 'text-[#B5593E]'
-          : 'text-[#747C7D]';
+          ? 'text-[#BD806A]'
+          : 'text-[#89918F]';
 
   const Tag = onClick ? 'button' : 'div';
 
   return (
     <Tag
       {...(onClick ? { type: 'button' as const, onClick } : {})}
-      className={`text-left w-full rounded-xl bg-white border border-[#E2E1DA] p-4 flex flex-col justify-between gap-3 transition-colors ${
-        onClick ? 'hover:border-[#20272B]/35 cursor-pointer' : ''
+      className={`text-left w-full rounded-xl ${cardBg} border ${borderColor} p-4 flex flex-col justify-between gap-3 transition-colors ${
+        onClick ? 'hover:border-white/35 cursor-pointer' : ''
       }`}
     >
       <div className="flex items-start justify-between gap-2">
-        <span className="text-xs font-medium text-[#747C7D] leading-snug">{label}</span>
+        <span className="text-xs font-medium text-[#89918F] leading-snug">{label}</span>
         <span className={`font-mono text-[10px] font-medium whitespace-nowrap ${statusTextColor}`}>{statusLabel}</span>
       </div>
 
       <div className="flex items-end justify-between gap-3">
         <div className="min-w-0">
-          <p className="font-mono text-2xl font-semibold text-[#20272B] tabular-nums tracking-tight truncate">
+          <p className="font-mono text-2xl font-semibold text-white tabular-nums tracking-tight truncate">
             {value}
           </p>
           <p className={`text-[11px] font-medium mt-0.5 tabular-nums truncate ${deltaColor}`}>{deltaText}</p>
@@ -118,6 +122,8 @@ export interface ChartPanelProps {
   controls?: React.ReactNode;
   children: React.ReactNode;
   className?: string;
+  cardBg?: string;
+  borderColor?: string;
 }
 
 export const ChartPanel: React.FC<ChartPanelProps> = ({
@@ -126,12 +132,14 @@ export const ChartPanel: React.FC<ChartPanelProps> = ({
   controls,
   children,
   className = '',
+  cardBg = 'bg-[#20262B]',
+  borderColor = 'border-white/12',
 }) => (
-  <div className={`rounded-xl bg-white border border-[#E2E1DA] p-5 flex flex-col gap-4 ${className}`}>
+  <div className={`rounded-xl ${cardBg} border ${borderColor} p-5 flex flex-col gap-4 ${className}`}>
     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
       <div className="min-w-0">
-        <h3 className="text-sm font-semibold text-[#20272B]">{title}</h3>
-        {subtitle && <p className="text-xs text-[#747C7D] mt-0.5">{subtitle}</p>}
+        <h3 className="text-sm font-semibold text-white">{title}</h3>
+        {subtitle && <p className="text-xs text-[#89918F] mt-0.5">{subtitle}</p>}
       </div>
       {controls && <div className="flex flex-wrap items-center gap-2 shrink-0">{controls}</div>}
     </div>
@@ -143,17 +151,17 @@ export type StatusKind = 'verified' | 'approved' | 'active' | 'pending' | 'parti
 
 export const StatusBadge: React.FC<{ status: string; kind?: StatusKind }> = ({ status, kind }) => {
   const normalized = (kind || status).toLowerCase();
-  let cls = 'text-[#747C7D] border-[#E2E1DA] bg-[#F4F3EF]/70';
+  let cls = 'text-[#89918F] border-white/15 bg-white/5';
   let Icon = Minus;
 
   if (['verified', 'approved', 'approve', 'active', 'healthy', 'completed', 'resolved'].includes(normalized)) {
-    cls = 'text-[#285447] border-[#356C5B]/25 bg-[#356C5B]/8';
+    cls = 'text-[#A8D5BA] border-[#356C5B]/40 bg-[#356C5B]/20';
     Icon = CheckCircle2;
   } else if (['pending', 'partial', 'hold', 'investigating', 'attention', 'moderate', 'inconclusive', 'review'].includes(normalized)) {
-    cls = 'text-[#8C6D37] border-[#C5A978]/40 bg-[#C5A978]/12';
+    cls = 'text-[#DCC59B] border-[#C5A978]/40 bg-[#C5A978]/18';
     Icon = Clock;
   } else if (['rejected', 'critical', 'high', 'unavailable', 'reduce', 'pause', 'constraint_failed', 'evidence_incomplete', 'open'].includes(normalized)) {
-    cls = 'text-[#9C4E35] border-[#C47D65]/35 bg-[#C47D65]/10';
+    cls = 'text-[#E5987E] border-[#C47D65]/40 bg-[#C47D65]/20';
     Icon = AlertCircle;
   }
 
@@ -197,27 +205,27 @@ export const DetailDrawer: React.FC<DetailDrawerProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-[#20272B]/35 backdrop-blur-[1px] flex justify-end transition-opacity"
+      className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex justify-end transition-opacity"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
     >
       <div
-        className="w-full max-w-xl bg-white text-[#20272B] h-full border-l border-[#E2E1DA] shadow-2xl flex flex-col"
+        className="w-full max-w-xl bg-[#20262B] text-[#F6F3ED] h-full border-l border-white/12 shadow-2xl flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="px-6 py-5 border-b border-[#E2E1DA] flex items-start justify-between gap-4 shrink-0">
+        <div className="px-6 py-5 border-b border-white/12 flex items-start justify-between gap-4 shrink-0">
           <div className="min-w-0">
             {eyebrow && (
-              <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#356C5B] font-medium">{eyebrow}</p>
+              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#DCC59B] font-medium">{eyebrow}</p>
             )}
-            <h3 className="font-serif text-2xl text-[#20272B] mt-0.5 truncate">{title}</h3>
-            {subtitle && <p className="text-xs text-[#747C7D] mt-0.5">{subtitle}</p>}
+            <h3 className="font-serif text-2xl text-white mt-0.5 truncate">{title}</h3>
+            {subtitle && <p className="text-xs text-[#89918F] mt-0.5">{subtitle}</p>}
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="w-9 h-9 rounded-lg border border-[#E2E1DA] flex items-center justify-center text-[#747C7D] hover:text-[#20272B] hover:bg-[#F4F3EF] cursor-pointer shrink-0"
+            className="w-9 h-9 rounded-lg border border-white/15 flex items-center justify-center text-[#89918F] hover:text-white hover:bg-white/10 cursor-pointer shrink-0"
             aria-label="Close detail drawer"
           >
             <X className="w-4 h-4" />
@@ -227,7 +235,7 @@ export const DetailDrawer: React.FC<DetailDrawerProps> = ({
         <div className="flex-1 overflow-y-auto px-6 py-5 space-y-5">{children}</div>
 
         {footer && (
-          <div className="px-6 py-4 border-t border-[#E2E1DA] bg-[#F4F3EF]/60 flex items-center justify-end gap-2.5 shrink-0">
+          <div className="px-6 py-4 border-t border-white/12 bg-white/5 flex items-center justify-end gap-2.5 shrink-0">
             {footer}
           </div>
         )}
@@ -239,10 +247,17 @@ export const DetailDrawer: React.FC<DetailDrawerProps> = ({
 export interface FilterBarProps {
   children: React.ReactNode;
   rightSlot?: React.ReactNode;
+  barBg?: string;
+  borderColor?: string;
 }
 
-export const FilterBar: React.FC<FilterBarProps> = ({ children, rightSlot }) => (
-  <div className="rounded-xl bg-white border border-[#E2E1DA] p-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+export const FilterBar: React.FC<FilterBarProps> = ({
+  children,
+  rightSlot,
+  barBg = 'bg-[#20262B]',
+  borderColor = 'border-white/12',
+}) => (
+  <div className={`rounded-xl ${barBg} border ${borderColor} p-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3`}>
     <div className="flex flex-wrap items-center gap-2.5 flex-1 min-w-0">{children}</div>
     {rightSlot && <div className="flex items-center gap-2 shrink-0">{rightSlot}</div>}
   </div>
@@ -253,16 +268,25 @@ export const EmptyState: React.FC<{
   description: string;
   actionLabel?: string;
   onAction?: () => void;
-}> = ({ title, description, actionLabel, onAction }) => (
-  <div className="rounded-xl bg-white border border-[#E2E1DA] p-10 text-center space-y-2.5">
-    <p className="font-serif text-xl text-[#20272B]">{title}</p>
-    <p className="text-xs text-[#747C7D] max-w-md mx-auto leading-relaxed">{description}</p>
+  cardBg?: string;
+  borderColor?: string;
+}> = ({
+  title,
+  description,
+  actionLabel,
+  onAction,
+  cardBg = 'bg-[#20262B]',
+  borderColor = 'border-white/12',
+}) => (
+  <div className={`rounded-xl ${cardBg} border ${borderColor} p-10 text-center space-y-2.5 text-white`}>
+    <p className="font-serif text-xl">{title}</p>
+    <p className="text-xs text-[#89918F] max-w-md mx-auto leading-relaxed">{description}</p>
     {actionLabel && onAction && (
       <div className="pt-2">
         <button
           type="button"
           onClick={onAction}
-          className="px-4 py-2 rounded-lg bg-[#20272B] text-white text-xs font-semibold hover:bg-[#356C5B] cursor-pointer"
+          className="px-4 py-2 rounded-lg bg-[#356C5B] text-white text-xs font-semibold hover:bg-[#558A78] cursor-pointer"
         >
           {actionLabel}
         </button>
@@ -285,6 +309,9 @@ export function DataTable<T>({
   onRowClick,
   emptyTitle = 'No matching records',
   emptyDescription = 'Adjust your filters or search criteria to see workspace records.',
+  cardBg = 'bg-[#20262B]',
+  headerBg = 'bg-white/5',
+  borderColor = 'border-white/12',
 }: {
   rows: T[];
   columns: DataTableColumn<T>[];
@@ -292,17 +319,20 @@ export function DataTable<T>({
   onRowClick?: (row: T) => void;
   emptyTitle?: string;
   emptyDescription?: string;
+  cardBg?: string;
+  headerBg?: string;
+  borderColor?: string;
 }) {
   if (rows.length === 0) {
-    return <EmptyState title={emptyTitle} description={emptyDescription} />;
+    return <EmptyState title={emptyTitle} description={emptyDescription} cardBg={cardBg} borderColor={borderColor} />;
   }
 
   return (
-    <div className="rounded-xl bg-white border border-[#E2E1DA] overflow-hidden">
+    <div className={`rounded-xl ${cardBg} border ${borderColor} overflow-hidden`}>
       <div className="overflow-x-auto">
         <table className="w-full text-left border-collapse">
           <thead>
-            <tr className="border-b border-[#E2E1DA] bg-[#F4F3EF]/75 text-[#747C7D] font-mono text-[11px] uppercase tracking-wider">
+            <tr className={`border-b ${borderColor} ${headerBg} text-[#89918F] font-mono text-[11px] uppercase tracking-wider`}>
               {columns.map((col) => (
                 <th
                   key={col.key}
@@ -315,15 +345,15 @@ export function DataTable<T>({
               ))}
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#E2E1DA] text-xs text-[#20272B]">
+          <tbody className={`divide-y ${borderColor} text-xs text-[#F6F3ED]`}>
             {rows.map((row) => (
               <tr
                 key={rowKey(row)}
                 onClick={onRowClick ? () => onRowClick(row) : undefined}
                 className={
                   onRowClick
-                    ? 'hover:bg-[#F4F3EF]/65 transition-colors cursor-pointer'
-                    : 'hover:bg-[#F4F3EF]/35 transition-colors'
+                    ? 'hover:bg-white/5 transition-colors cursor-pointer'
+                    : 'hover:bg-white/[0.03] transition-colors'
                 }
               >
                 {columns.map((col) => (
